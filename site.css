@@ -107,6 +107,7 @@ p{margin:0 0 14px}
 .brieflist .num{font-family:var(--head);font-weight:700;font-size:22px;color:var(--link)}
 .brieflist .ttl{font-weight:700}.brieflist a.ttl{font-size:19px}
 .brieflist li.soon .ttl{font-weight:400}
+.brieflist .when{grid-column:2;grid-row:2;font-size:15px;color:var(--muted)}.brieflist li:has(.when) .num{grid-row:1 / span 2}
 @media screen and (max-width:560px){.brieflist li{grid-template-columns:2.6em 1fr}.brieflist .pill{grid-column:2;justify-self:start}}
 .brief{max-width:44rem;margin:0 auto;padding:44px max(20px,env(safe-area-inset-right,0px)) 64px max(20px,env(safe-area-inset-left,0px))}
 .brief .meta{color:var(--muted);font-size:16px;margin:0 0 6px}
