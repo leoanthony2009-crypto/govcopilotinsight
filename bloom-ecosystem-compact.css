@@ -1,0 +1,18 @@
+/* BLOOM ecosystem compact panel 1.2.0. Quiet version for the foot of a home page. Needs bloom-tokens.css. No scripts. */
+.bec{font-family:var(--bf-font-sans);color:var(--bf-ink);padding-block:2rem;border-top:1px solid var(--bf-rule)}
+.bec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1.5rem;margin-bottom:1rem}
+.bec h2{margin:0;font:600 1.375rem/1.25 var(--bf-font-serif);color:var(--bf-ink)}
+.bec h2:focus{outline:0}
+.bec-head p{margin:0;font-size:1rem;line-height:1.5;color:var(--bf-slate)}
+.bec-list{list-style:none;margin:0;padding:0;display:grid;gap:.75rem 1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+.bec-list li{margin:0;padding:0;border:0;background:none}
+.bec-item{display:grid;grid-template-columns:3rem 1fr;gap:.875rem;align-items:start;padding:.75rem;border:1px solid transparent;border-radius:var(--bf-radius);color:var(--bf-ink);text-decoration:none}
+.bec-mark{width:3rem;height:3rem;display:flex;align-items:center;justify-content:center}.bec-mark svg{height:100%;width:auto;display:block}
+.bec-t{display:flex;flex-direction:column;gap:.125rem;line-height:1.4}
+.bec-t b{font:600 1.125rem/1.3 var(--bf-font-serif)}
+.bec-t>span{font-size:1rem;color:var(--bf-slate)}
+.bec-t .bec-go{font-weight:600;color:var(--bf-link);margin-top:.125rem}
+a.bec-item:hover{border-color:var(--bf-rule);background:var(--bf-soft)}a.bec-item:hover .bec-go{text-decoration:underline;text-underline-offset:3px}
+a.bec-item:focus-visible{outline:3px solid var(--bf-focus);outline-offset:2px}
+.bec-item[aria-current]{background:var(--bf-soft);border-color:var(--bf-rule)}.bec-item[aria-current] .bec-go{color:var(--bf-ink)}
+@media print{.bec-item{border:1px solid #999;background:none!important}a.bec-item .bec-go{display:none}}

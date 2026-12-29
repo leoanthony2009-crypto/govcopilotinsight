@@ -254,3 +254,5 @@ form.enq{display:grid;gap:18px;max-width:40em}
 @media print{.acc>summary::after,.acc-tools{display:none}}
 
 .nowrap{white-space:nowrap}
+.bec-band{background:#fff}
+@media screen{.bec-band .bec{border-top:0}}
