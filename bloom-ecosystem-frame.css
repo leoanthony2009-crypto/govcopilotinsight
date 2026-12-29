@@ -1,0 +1,31 @@
+/* BLOOM ecosystem section 1.1.0, framework style. Needs bloom-tokens.css and bloom-ecosystem.css 1.0.1 (it restyles .be). No scripts. */
+.bef-band{background:#1B2845;border:0}
+.bef{text-align:left;color:#fff}
+.bef-head{display:grid;gap:1rem 3rem;align-items:center;margin-bottom:1.75rem}
+.bef h2{color:#fff;font-size:clamp(1.875rem,1.4rem + 1.6vw,2.75rem)}
+.bef h2:focus{outline:0}
+.bef .be-lead{margin:0;max-width:38rem;color:#DCE3EE}
+.bef-frame{background:#2DB5A8;border-radius:10px;padding:0 .75rem .25rem}
+.bef-bar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem 2rem;padding:.75rem .75rem}
+.bef-parent{margin:0;font:600 1.5rem/1.25 var(--bf-font-serif);color:#1B2845}
+.bef .be-cycle{margin:0;padding:0;border:0;max-width:none}
+.bef .be-cycle ol{justify-content:flex-start;font:600 1.0625rem/1.4 var(--bf-font-sans);color:#1B2845}
+.bef .be-cycle li+li::before{border-color:#1B2845}
+.bef .be-nodes{margin:0;padding:1rem;background:#1B2845;border-radius:4px;gap:.5rem}
+.bef .be-nodes::before,.bef .be-nodes::after,.bef .be-nodes li::before{display:none}
+.bef .be-nodes li{border:0;padding:0}
+.bef .be-node{color:#fff;border-color:transparent}
+.bef .be-name{color:#fff}.bef .be-purpose{color:#DCE3EE}
+.bef .be-go{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.bef .be-bloom{--be-c:#5FD3C7}.bef .be-aisg{--be-c:#8FC0F2}.bef .be-governorbrief{--be-c:#D9C592}
+.bef a.be-node:hover{border-color:var(--be-c);background:rgba(255,255,255,.05)}
+.bef a.be-node:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.bef .be-node[aria-current]{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3)}
+.bef .be-node[aria-current] .be-go{color:#fff;text-decoration:none}
+.bef-credit{margin:0;padding:.5rem .75rem;text-align:right;font-size:1rem;color:#1B2845}
+@media (min-width:52em){.bef-head{grid-template-columns:1fr 1fr}.bef .be-nodes{padding:1.5rem 1rem;column-gap:1rem}.bef .be-mark{width:7rem}.bef .be-name{font-size:1.625rem}.bef-frame{padding:0 1.5rem .25rem}.bef-bar{padding:1rem .5rem}.bef-parent{font-size:1.875rem}}
+.bef-band{padding-block:clamp(2rem,5vw,3.5rem)}
+@media (min-width:60em) and (max-height:56em){.bef-band{padding-block:1.25rem}.bef-head{margin-bottom:.75rem}.bef-bar{padding-block:.5rem}.bef .be-mark{width:5.5rem}.bef .be-nodes{padding-block:.75rem}}
+@media print{.bef-band,.bef-frame,.bef .be-nodes{background:none!important}.bef,.bef *{color:#000!important}}
+@media print{.bef-band{break-inside:avoid}}
+.bef-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

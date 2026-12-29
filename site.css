@@ -31,15 +31,15 @@ p{margin:0 0 14px}
 .topbar{background:#163047;border-bottom:3px solid #C4AE7A}
 .tb-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;flex-wrap:wrap;gap:0 20px;min-height:64px;padding:0 max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}
 .tb-logo{display:block;flex:none;padding:4px 0}.tb-logo:focus-visible{outline-offset:-3px;box-shadow:none}.tb-logo img{display:block;width:525px;height:56px}
-@media screen and (max-width:1200px){.tb-logo img{width:273px}}
-.tb-nav{display:flex;flex-wrap:wrap;gap:0 4px;margin-left:auto}
-.tb-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-weight:400;font-size:18px;color:#fff;text-decoration:none}
+@media screen and (max-width:1279px){.tb-logo img{width:273px}}
+.tb-nav{display:flex;flex-wrap:wrap;gap:0 2px;margin-left:auto}
+.tb-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-weight:400;font-size:18px;color:#fff;text-decoration:none}
 .tb-nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .tb-nav a[aria-current="page"]{font-weight:700;box-shadow:inset 0 -3px 0 #C4AE7A}
 .nav-x{white-space:pre}
-@media screen and (max-width:860px){.tb-nav{margin-left:-10px;width:100%}.tb-nav a{padding:0 10px}}
+@media screen and (max-width:990px){.tb-nav{margin-left:-10px;width:100%}.tb-nav a{padding:0 10px}}
 @media screen and (max-width:560px){.tb-logo{padding:6px 0 2px}.tb-logo img{width:234px;height:48px}.tb-nav a{padding:0 9px;font-size:17px;white-space:nowrap}.nav-x{display:none}}
-@media screen and (min-width:861px){.topbar{position:sticky;top:0;z-index:8}html{scroll-padding-top:84px}}
+@media screen and (min-width:991px){.topbar{position:sticky;top:0;z-index:8}html{scroll-padding-top:84px}}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 22px;border:2px solid var(--control);border-radius:8px;font:700 17px/1.2 var(--font);text-decoration:none;text-align:center;color:var(--fg);background:transparent;cursor:pointer}
@@ -158,14 +158,9 @@ form.enq{display:grid;gap:18px;max-width:40em}
 .prose table{border-collapse:collapse;width:100%;margin:8px 0 14px}.prose th,.prose td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}.prose th{background:var(--soft)}
 .prose .step{border-left:4px solid var(--teal);padding:6px 0 6px 12px;margin:10px 0}.prose code{background:var(--soft);padding:1px 4px;border-radius:3px}
 
-/* BLOOM ecosystem section on the home page: this site's colours, and nothing under 15px */
-.be{--bf-ink:var(--fg);--bf-slate:var(--muted);--bf-soft:var(--bg);--bf-rule:var(--line);--bf-link:var(--link);--bf-focus:var(--teal)}
-.blk .be h2{font-size:32px;margin:0}.be .be-role,.be .be-cycle p{font-size:15px}
+/* BLOOM ecosystem section on the home page: colours come from the shared kit; here only wrapping and nothing under 15px */
+#ecosystem{scroll-margin-top:-17px}.be .be-role,.be .be-cycle p{font-size:15px}
 .be .be-name,.be .be-purpose,.be .be-go{min-width:0;overflow-wrap:break-word}.be-bloom .be-mark{padding-bottom:1px}
-@media screen and (max-width:51.99em){.be-nodes li:last-child{border-left-color:transparent}.be-nodes li:last-child::after{content:"";position:absolute;left:-2px;top:0;height:calc(2.75rem + 2px);border-left:2px solid var(--bf-rule)}}
-@media screen and (max-width:360px){.be-cycle ol{display:grid;grid-template-columns:repeat(2,fit-content(50%));gap:4px 8px}.be-cycle li:nth-child(3)::before{visibility:hidden}.be-cycle li:nth-child(odd){justify-content:flex-start}.be-cycle li:nth-child(1)::before{content:"";width:.5rem}.be-nodes li{padding-left:1rem}.be-nodes li::before{width:.75rem}.be-node{grid-template-columns:3rem minmax(0,1fr);padding:12px;column-gap:12px}}
-@media screen and (max-width:760px){.blk .be h2{font-size:26px}}
-@media (prefers-color-scheme: dark){.be{--bf-bloom:#8FD6D1;--bf-aisg:#A9C6E8;--bf-governorbrief:#A9C6E8;--bf-focus:#A9C6E8}.be .be-mark{background:#fff;border-radius:4px;padding:5px}}
 
 /* very narrow screens with enlarged text: long words break rather than push the page sideways */
 @media screen and (max-width:400px){main,main *{overflow-wrap:anywhere;min-width:0}}
