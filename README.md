@@ -96,7 +96,7 @@ When Ofsted publishes a new IDSR release: check a real file by hand against its 
 - Not affiliated with or endorsed by Ofsted or the Department for Education.
 - Source data: Ofsted IDSR, © Crown copyright, provided to the school under Ofsted's IDSR conditions of use; not for publication.
 
-Designed by Wendell Gopaul. © GovernorBrief 2026. All rights reserved.
+Designed by Wendell Gopaul. © The BLOOM Foundation 2026. All rights reserved.
 
 ## Sending briefing emails
 
