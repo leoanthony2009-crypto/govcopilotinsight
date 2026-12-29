@@ -1,0 +1,14 @@
+/* BLOOM ecosystem design tokens 1.0.0. Shared by BLOOM Learning Labs, AISG and GovernorBrief. Each site keeps its own palette and maps these where it can. */
+:root{
+--bf-font-serif:"Source Serif 4","Source Serif Pro",Georgia,serif;
+--bf-font-sans:"Source Sans 3","Source Sans Pro",Arial,sans-serif;
+--bf-text:1.0625rem;--bf-text-lh:1.6;--bf-measure:70ch;
+--bf-h1:clamp(2rem,1.4rem + 2.6vw,3.25rem);--bf-h2:clamp(1.5rem,1.2rem + 1.3vw,2.125rem);--bf-h3:1.3125rem;
+--bf-s1:.5rem;--bf-s2:1rem;--bf-s3:1.5rem;--bf-s4:2rem;--bf-s5:3rem;--bf-s6:4rem;
+--bf-band:clamp(2rem,5vw,3.5rem);--bf-wrap:76rem;--bf-gutter:clamp(1rem,4vw,2rem);
+--bf-nav-h:4rem;--bf-target:2.75rem;
+--bf-radius:4px;--bf-border:1px;--bf-rule:#D5DAE3;
+--bf-ink:#1B2845;--bf-slate:#4A5468;--bf-paper:#FFFFFF;--bf-soft:#F4F6F9;
+--bf-bloom:#1A6B69;--bf-aisg:#1B2845;--bf-governorbrief:#2F4F75;
+--bf-link:#1D5FA6;--bf-focus:#1D5FA6;--bf-focus-on-dark:#5CA4EA;
+}
