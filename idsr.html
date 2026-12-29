@@ -91,7 +91,7 @@ details.about-box .note{margin-top:8px}
 .reqmsg{border-left:3px solid var(--control);font-style:italic}
 .brand a,.note a{color:var(--accent)}
 .status.ok{color:var(--fg)}
-.found{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;margin:0;padding:0;list-style:none}
+.found{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(8.2em,calc(50% - 5px))),1fr));gap:3px 10px;margin:0;padding:0;list-style:none}
 .found li{color:var(--muted)}.found li.ok{color:var(--fg)}
 .found li::before{content:"– ";color:var(--muted)}.found li.ok::before{content:"✓ ";color:var(--accent);font-weight:700}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -119,10 +119,9 @@ details.help ol{margin:6px 0 0;padding-left:18px}
 .toopts{display:none}
 @media screen and (max-width:960px){.stage{flex-direction:column;align-items:stretch;padding-bottom:84px}.toopts:not([hidden]){display:block;position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:5;padding:10px 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}}
 .sitefoot{background:#2B4058;color:#fff;padding:48px 0 28px;border-top:3px solid #C4AE7A;font-size:18px}
-.sitefoot .wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:minmax(290px,1.35fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.3fr);gap:28px 40px;align-items:start}
-@media screen and (max-width:1080px){.sitefoot .wrap{grid-template-columns:1fr 1fr}.sitefoot .f-brand,.sitefoot .f-eco{grid-column:1/-1}}
+.sitefoot .wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:minmax(290px,1.4fr) minmax(0,1fr) minmax(0,1.4fr);gap:28px 40px;align-items:start}
+@media screen and (max-width:1080px){.sitefoot .wrap{grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr))}.sitefoot .f-eco{grid-column:1/-1}}
 @media screen and (max-width:560px){.sitefoot .wrap{gap:28px 20px}}
-@media screen and (max-width:360px){.sitefoot .wrap{grid-template-columns:minmax(0,1fr)}}
 .sitefoot img{display:block;width:273px;height:56px;margin:0 0 16px}
 @media screen and (max-width:560px){.sitefoot img{width:234px;height:48px}}
 .sitefoot p{margin:0;line-height:1.5}
@@ -403,16 +402,6 @@ details.help ol{margin:6px 0 0;padding-left:18px}
       <p class="f-part">Part of The BLOOM Foundation</p>
       <p class="f-mail"><a href="mailto:enquiry@governorbrief.co.uk">enquiry@governorbrief.co.uk</a></p>
     </div>
-    <nav class="f-col" aria-label="Footer: explore">
-      <h2>Explore</h2>
-      <ul>
-        <li><a href="/idsr">IDSR tool</a></li>
-        <li><a href="/briefs/">3-minute briefings</a></li>
-        <li><a href="/workshop">Board workshop</a></li>
-        <li><a href="/subscribe">Briefings by email</a></li>
-        <li><a href="/contact">Make an enquiry</a></li>
-      </ul>
-    </nav>
     <nav class="f-col footnav" aria-label="Footer: policies">
       <h2>Policies</h2>
       <ul>
