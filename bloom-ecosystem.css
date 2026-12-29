@@ -1,4 +1,4 @@
-/* BLOOM ecosystem component 1.0.0. Needs bloom-tokens.css. No scripts, no remote files. */
+/* BLOOM ecosystem component 1.0.1. Needs bloom-tokens.css. No scripts, no remote files. */
 .be{font-family:var(--bf-font-sans);color:var(--bf-ink);text-align:center}
 .be-parent{margin:0 0 var(--bf-s1);font:600 .9375rem/1.3 var(--bf-font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--bf-slate)}
 .be-parent a{color:inherit}
@@ -40,5 +40,5 @@ a.be-node:focus-visible{outline:3px solid var(--bf-focus);outline-offset:2px}
 .be-mini b{font-weight:600}.be-mini .be-t>span{font-size:1rem;opacity:.86}
 .be-mini a:hover b{text-decoration:underline;text-underline-offset:3px}
 .be-mini a:focus-visible{outline:3px solid var(--bf-focus-on-dark);outline-offset:2px}
-@media print{.be-nodes::before,.be-nodes::after,.be-nodes li::before{display:none}.be-node{border:1px solid #999!important;background:none!important}.be-go{display:none}
+@media print{.be-nodes::before,.be-nodes::after,.be-nodes li::before{display:none}.be-nodes li{border-left:0;padding-left:0}.be-node{border:1px solid #999!important;background:none!important}a.be-node .be-go{display:none}
 .be a[href]::after{content:" (" attr(href) ")";font:400 .875rem var(--bf-font-sans);word-break:break-all}}
