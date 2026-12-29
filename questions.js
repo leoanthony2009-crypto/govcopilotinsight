@@ -125,7 +125,7 @@ const QUESTION_BANK={
     q:"Attendance for {groups} has fallen behind the national trend[[ ({term})]]. What early signs are leaders watching this term, and what is the response?",
     ev:"Half-termly attendance by group; actions and their dates."},
   B3:{area:'att',pri:5,ref:'att_att',
-    q:"Daily attendance data shows persistent absence of 15% or more in {hot} this year. Is the pattern pupil-specific or year-group-wide, and what is different about those cohorts?",
+    q:"Daily attendance data shows persistent absence of 15% or more in {hot}[[ in {year}]]. Is the pattern pupil-specific or year-group-wide, and what is different about those cohorts?",
     ev:"Year-group breakdown with pupil counts."},
   B4:{area:'att',pri:4,priSig:1,ref:'att_beh',
     q:"Suspension rates are above national for {groups}[[, {repeat}]]. How do leaders check the behaviour policy is applied fairly, including for pupils with SEND, and what is done after a suspension to prevent another?",

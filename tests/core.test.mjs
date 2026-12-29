@@ -129,6 +129,18 @@ test('template check: an IDSR newer than the last checked release loads with a w
   assert.ok(T.validateModel(m).warn.some(w => /after the latest release/.test(w)));
   m.school.release = T.TESTED_RELEASES[T.TESTED_RELEASES.length - 1]; assert.equal(T.validateModel(m).warn.length, 0);
 });
+test('template check: a file that is only partly in the known layout is refused', () => {
+  for (const [k, why] of [['lostTables', /could not be matched/], ['partTables', /missing or renamed/], ['unknownPeriods', /year or term label/], ['unknownBands', /wording/], ['clashes', /different figures/]]) {
+    const m = fresh(); m.schema = { candidates: 12, tables: 12, noValue: 0, noNat: 0, noBand: 0, noCohort: 0, disTables: 2, noGap: 0, [k]: ['Example label'] };
+    assert.ok(T.validateModel(m).fatal.some(f => why.test(f) && /Example label/.test(f)), k);
+  }
+});
+test('template check: an IDSR older than the first checked release loads with a warning', () => {
+  const m = fresh(); m.school.release = '1 September 2026'; assert.ok(T.validateModel(m).warn.some(w => /before the earliest release/.test(w)));
+});
+test('daily attendance is kept apart from census attendance', () => {
+  const m = fresh(); assert.ok(m.annex['All pupils']['Attendance'].every(r => /term\)$/.test(r.year) && !/half/.test(r.year))); assert.equal(m.annex['All pupils']['Daily attendance'].length, 1);
+});
 test('a mainstream school with no national comparisons at all is refused', () => {
   const m = fresh(); Object.values(m.annex).forEach(ms => Object.values(ms).forEach(rows => rows.forEach(r => { r.band = null; })));
   assert.ok(T.validateModel(m).fatal.length > 0);

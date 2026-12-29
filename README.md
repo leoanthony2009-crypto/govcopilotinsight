@@ -2,7 +2,7 @@
 
 Turns a school's Ofsted Inspection Data Summary Report (IDSR) into a one-page governor briefing, a full briefing with an evidence trail, and an editable Word document.
 
-**Status:** pilot, version 4.1. Checked against the IDSR release of 25 September 2026, mainly on primary-school data. Secondary handling has had little testing; special schools are not yet supported.
+**Status:** pilot, version 4.1. Checked against the IDSR releases of 25 September and 13 November 2026, mainly on primary-school data. Secondary handling has had little testing; special schools are not yet supported.
 
 ## How it works
 
@@ -55,7 +55,7 @@ There is no build step. Deploy by publishing the folder as a static site.
 - The content security policy in `_headers` sets `connect-src 'none'`, so the page cannot send data to any server, and scripts load only from this site. This is what makes "your data stays on this device" checkable by a school's data protection officer. It only applies on a host that honours `_headers` (Netlify does).
 - Forms may post only to this site (`form-action 'self'` in the header), which the enquiry form on `/contact` and the sign-up form on `/subscribe` need. Every other page forbids forms in its own policy tag, and the IDSR tool page is also sent a second policy header (`form-action 'none'`), so the tool cannot submit a form even if its tag were removed.
 - The policy also stops the site being shown inside another page (`frame-ancestors 'none'`).
-- Never commit a real IDSR, or figures taken from one, to this repository. Test files must use invented numbers.
+- Never commit a real IDSR, or figures taken from one, to this repository. Test files must use invented numbers. `tests/ofsted-example/` holds Ofsted's own published fictional school, not a real one.
 
 ## Small numbers
 
@@ -88,7 +88,7 @@ Vendored library check: `vendor/docx-9.5.1.iife.js` is the unmodified npm `docx@
 
 The tests cover the number reader, the banding and significance rules, year ordering, small-number handling, escaping of uploaded text, the template check, and the governor questions (merging, compound rules, caveats, small-number limits and a 600-combination audit of every sentence). Run them before every deploy, and add a case whenever Ofsted changes the IDSR.
 
-When Ofsted publishes a new IDSR release: check a real file by hand against its briefing, then add the release date to `TESTED_RELEASES` in `core.js`.
+When Ofsted publishes a new IDSR release: open its fictional example (https://idsr.ofsted.gov.uk/exampleprimary), copy the tables into a new file in `tests/ofsted-example/`, run the tests, check a real file by hand against its briefing, then add the release date to `TESTED_RELEASES` in `core.js`.
 
 ## Limits
 

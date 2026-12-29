@@ -1,0 +1,377 @@
+# Ofsted's fictional "Example primary IDSR", release of 13 November 2026, read from https://idsr.ofsted.gov.uk/exampleprimary on 29 December 2026.
+# © Crown copyright. Ofsted publishes it to show what an IDSR looks like. No real school, pupil or member of staff is described.
+# "@ heading" starts a table, "! " its column names, "^ " its printed headings; each other line is one row, cells divided by |.
+# "## " is a section, "### " a heading, "P " a paragraph and "L " a list item.
+## Context of the school
+### School characteristics
+@ School characteristics
+^ |2024|2025|2026
+! measure|banding_1|banding_2|banding_3
+School number on roll|Well above average 563|Well above average 552|Well above average 510
+School % FSM6|Above average 36|Above average 37|Above average 36
+Local area % FSM6|Close to average 31|Close to average 31|Close to average 34
+School % SEN support|Close to average 16|Close to average 15|Close to average 14
+Local area % SEN support|Close to average 15|Close to average 13|Below average 13
+School % EHC plan|Close to average 3|Close to average 5|Above average 7
+Local area % EHC plan|Close to average 3|Close to average 5|Above average 7
+School % EAL|Close to average 24|Close to average 24|Close to average 26
+Local area % EAL|Close to average 20|Close to average 22|Close to average 22
+School % CIN*|Above average 7|Close to average 5|Close to average 6
+Local area % CIN*|Well above average 8|Above average 6|Close to average 5
+School % stability|Below average 80|Close to average 81|Close to average 82
+School pupil base deprivation|Close to average|Close to average|Close to average
+Local area pupil base deprivation|Close to average|Close to average|Close to average
+School location deprivation|Above average|Above average|Above average
+### Ethnicity
+@ Whole school
+^ Ethnicity group|Ethnicity|School %|School national %
+! group|pupilgroup|value_whole_school|value_nat_whole_school
+Asian or Asian British|Bangladeshi|3.2|1.8
+Asian or Asian British|Chinese|0.6|0.8
+Asian or Asian British|Indian|2.3|4.2
+Asian or Asian British|Pakistani|0.9|4.7
+Asian or Asian British|Any other Asian background|2.1|2.2
+Black or Black British|African|11.3|5.3
+Black or Black British|Caribbean|0.4|0.9
+Black or Black British|Any other Black background|0.6|0.7
+Mixed|White and Asian|0.7|1.8
+Mixed|White and Black African|2.4|1.0
+Mixed|White and Black Caribbean|0.5|1.6
+Mixed|Any other Mixed background|2.3|3.0
+White|British|54.7|59.8
+White|Gypsy/Roma|0.6|0.3
+White|Irish|0.0|0.2
+White|Traveller of Irish heritage|0.0|0.1
+White|Any other White background|9.5|7.1
+Any other ethnic group|Any other ethnic group|1.3|2.6
+### SEN
+P Type of resourced provision: No resourced provision Number of pupils with SEN who are also FSM6 and/or CLA: 34
+@ SEN
+^ SEN primary need|SEN support (50)|R|Y1|Y2|Y3|Y4|Y5|Y6|Total
+! primary_need|R|Y1|Y2|Y3|Y4|Y5|Y6|total
+Specific Learning Difficulty|0|2|1|0|1|0|1|5
+Moderate Learning Difficulty|0|0|0|1|1|0|0|2
+Social, Emotional and Mental Health|2|2|1|1|4|5|2|17
+Speech, Language and Communication Needs|1|5|1|3|4|7|4|25
+Autistic Spectrum Disorder|0|0|0|0|0|0|1|1
+Year group totals|3|9|3|5|10|12|8|50
+@ SEN
+^ SEN primary need|EHC plan (13)|R|Y1|Y2|Y3|Y4|Y5|Y6|Total
+! primary_need|R|Y1|Y2|Y3|Y4|Y5|Y6|total
+Specific Learning Difficulty|1|0|0|1|0|0|0|2
+Social, Emotional and Mental Health|0|0|1|1|1|0|1|4
+Speech, Language and Communication Needs|0|1|1|2|0|0|1|5
+Visual Impairment|0|0|1|0|0|0|0|1
+Autistic Spectrum Disorder|0|0|0|0|0|0|1|1
+Year group totals|1|1|3|4|1|0|3|13
+@ Year group
+^ |Number on roll|% FSM6|% EAL|Number young carers|Number CIN|Number CLA
+! yeargroup|number_on_roll|percent_fsm6|percent_eal|number_young_carers|number_cin|number_cla
+Reception|58|24.66|3.60|0|3|0
+Year 1|56|41.92|0.10|0|5|2
+Year 2|60|44.17|6.90|0|9|3
+Year 3|69|48.63|3.00|0|6|0
+Year 4|68|53.83|6.10|0|6|0
+Year 5|67|44.04|3.10|0|8|2
+Year 6|70|56.62|4.40|0|6|0
+### Staffing
+P Data source: the DfE’s November 2025, 2024, 2023 and 2022 school workforce census data
+L There is nothing to highlight for the proportion of education support staff relative to teaching staff in 2025.
+L There is nothing to highlight for teachers with at least one period of sickness absence.
+L 9 days on average were lost to teacher sickness absence in 2024/25. This was in the highest 20% nationally.
+L At the time of the November 2025 census, there was 1 full-time vacant teacher post in the school.
+L Staff turnover was in the highest 20% in: 2022.
+P Back to contents
+## Attendance and behaviour
+@ Year group absence
+^ Overall Absence Band|Year groups|Y1|Y2|Y3|Y4|Y5|Y6
+! overall_absence_band|Y1|Y2|Y3|Y4|Y5|Y6
+less than 5%|64%|73%|59%|71%|61%|65%
+5% to less than 10%|21%|18%|31%|20%|27%|25%
+10% to less than 15%|9%|6%|5%|6%|9%|6%
+15% to less than 20%|3%|2%|3%|3%|2%|1%
+20% to less than 25%|0%|1%|2%|0%|0%|0%
+25% to less than 30%|0%|0%|0%|0%|0%|1%
+30% to less than 35%|1%|0%|0%|0%|0%|1%
+35% to less than 40%|0%|0%|0%|0%|0%|1%
+40% to less than 45%|1%|0%|0%|0%|0%|0%
+45% to less than 50%|0%|0%|0%|0%|0%|0%
+50% and above (severely absent)|0%|0%|0%|0%|1%|0%
+10% and above (persistently absent)|15%|9%|10%|9%|12%|10%
+@ Whole school
+^ |2022/23 (3 term)|2023/24 (3 term)|2024/25 (3 term)
+! measure_type|description_Y3|description_Y2|description_Y1
+Total number of suspensions|26|27|28
+@ Whole school
+^ Reason|2022/23 (3 term)|2023/24 (3 term)|2024/25 (3 term)
+! reason|y3_count|y2_count|y1_count
+Persistent disruptive behaviour|14|13|19
+Physical assault against an adult|16|16|14
+Physical assault against a pupil|2|7|10
+Damage|3|3|5
+Verbal abuse or threatening behaviour against an adult|3|-|2
+Sexual misconduct|-|3|-
+Verbal abuse or threatening behaviour against a pupil|2|2|-
+@ Whole school
+^ |2022/23 (3 term)|2023/24 (3 term)|2024/25 (3 term)
+! measure_type|description_Y3|description_Y2|description_Y1
+Total number of permanent exclusions|2|1|2
+National average permanent exclusions|0|0|0
+@ Whole school
+^ Reason|2022/23 (3 term)|2023/24 (3 term)|2024/25 (3 term)
+! reason|y3_count|y2_count|y1_count
+Persistent disruptive behaviour|2|-|2
+## Links to alternative provision
+### Links to AP - Autumn 2025
+P Data source: the DfE’s termly alternative provision placements data
+@ Links to AP - Autumn 2025
+^ URN|UKPRN|Companies House number|Postcode|Provider type|Provider name|Total pupils|Full time|Part time
+! ap_urn|ukprn|companies_house_number|postcode|provider_type|provider_name|total_pupils|full_time|part_time
+777777|-|-|Postcode|Type of provider|Name of provider|2(1)|1(0)|1(1)
+### Links to AP - Spring 2026
+P Data source: the DfE’s termly alternative provision placements data
+@ Links to AP - Spring 2026
+^ URN|UKPRN|Companies House number|Postcode|Provider type|Provider name|Total pupils|Full time|Part time
+! ap_urn|ukprn|companies_house_number|postcode|provider_type|provider_name|total_pupils|full_time|part_time
+777777|-|-|Postcode|Type of provider|Name of provider|2(1)|1(0)|1(1)
+## Attendance and behaviour
+### Daily attendance
+P Data source: the DfE’s 2025/26 (full year) daily attendance collection
+! datayear|cohort|value_rounded|nat_value_rounded|banding_table_text|trend_text
+@ All pupils - Attendance
+2025/26 (full year)|484|95.3%|94.8%|Close to average|Not available
+@ FSM - Attendance
+2025/26 (full year)|241|93.7%|92.4%|Above|Not available
+@ SEN - Attendance
+2025/26 (full year)|108|92.9%|92.1%|Close to average|Not available
+### Attendance and persistent absence
+! datayear|cohort|value_rounded|nat_value_rounded|banding_table_text|trend_text|above_average_school_characteristics_table_text
+@ All pupils - Attendance
+2025/26 (2 term)|479|95.8%|94.9%|Above|Relative improvement|-
+2024/25 (3 term)|510|95.1%|94.8%|Close to average|Relative improvement|-
+2023/24 (3 term)|527|94.7%|94.5%|Close to average|Relative improvement|-
+||||||
+2018/19 (3 term)|323|95.7%|96.0%|Close to average|Not available|High - FSM
+@ FSM6 - Attendance
+2025/26 (2 term)|178|94.5%|92.3%|Above|Relative improvement|-
+2024/25 (3 term)|191|93.6%|92.3%|Close to average|Relative improvement|-
+2023/24 (3 term)|193|92.9%|92.0%|Close to average|Relative improvement|-
+||||||
+2018/19 (3 term)|143|94.9%|94.4%|Close to average|Not available|High - FSM
+@ SEN - Attendance
+2025/26 (2 term)|88|93.9%|92.2%|Above|Relative improvement|-
+2024/25 (3 term)|83|93.5%|92.3%|Close to average|Relative improvement|-
+2023/24 (3 term)|86|92.9%|92.1%|Close to average|Relative improvement|-
+||||||
+2018/19 (3 term)|63|95.1%|94.4%|Close to average|Not available|High - FSM
+@ All pupils - Persistent absence
+2025/26 (2 term)|479|9.8%|13.2%|Below (sig-)|No sig change|-
+2024/25 (3 term)|510|11.0%|13.0%|Close to average (non-sig)|No sig change|-
+2023/24 (3 term)|527|12.7%|14.6%|Close to average (non-sig)|No sig change|-
+||||||
+2018/19 (3 term)|323|11.4%|8.2%|Above (sig+)|Not available|High - FSM
+@ FSM6 - Persistent absence
+2025/26 (2 term)|178|15.6%|24.7%|Below (sig-)|No sig change|-
+2024/25 (3 term)|191|18.2%|24.9%|Below (sig-)|No sig change|-
+2023/24 (3 term)|193|22.2%|27.1%|Close to average (non-sig)|No sig change|-
+||||||
+2018/19 (3 term)|143|15.3%|16.1%|Close to average (non-sig)|Not available|High - FSM
+@ SEN - Persistent absence
+2025/26 (2 term)|88|20.2%|22.4%|Close to average (non-sig)|No sig change|-
+2024/25 (3 term)|83|20.2%|22.4%|Close to average (non-sig)|No sig change|-
+2023/24 (3 term)|86|19.5%|24.2%|Close to average (non-sig)|No sig change|-
+||||||
+2018/19 (3 term)|63|14.1%|14.8%|Close to average (non-sig)|Not available|High - FSM
+@ All pupils - 1 or more suspensions
+2024/25 (3 term)|550|1.55%|1.08%|Close to average (non-sig)|No sig change|-
+2023/24 (3 term)|561|2.59%|0.99%|Above (sig+)|No sig change|-
+2022/23 (3 term)|539|1.40%|0.82%|Close to average (non-sig)|Not available|-
+@ FSM6 - 1 or more suspensions
+2024/25 (3 term)|196|2.64%|2.50%|Close to average (non-sig)|No sig change|-
+2023/24 (3 term)|197|4.65%|2.33%|Above (sig+)|No sig change|-
+2022/23 (3 term)|216|3.33%|1.94%|Close to average (non-sig)|Not available|-
+@ SEN - 1 or more suspensions
+2024/25 (3 term)|99|8.10%|4.65%|Above (non-sig)|No sig change|-
+2023/24 (3 term)|96|11.44%|4.44%|Above (sig+)|No sig change|-
+2022/23 (3 term)|83|8.43%|3.85%|Above (sig+)|Not available|-
+@ All pupils - 2 or more suspensions
+2024/25 (3 term)|550|0.83%|0.52%|Close to average (non-sig)|No sig change|-
+2023/24 (3 term)|561|0.99%|0.47%|Close to average (non-sig)|No sig change|-
+2022/23 (3 term)|539|1.21%|0.38%|Above (sig+)|Not available|-
+@ FSM6 - 2 or more suspensions
+2024/25 (3 term)|196|1.62%|1.25%|Close to average (non-sig)|No sig change|-
+2023/24 (3 term)|197|2.12%|1.16%|Close to average (non-sig)|No sig change|-
+2022/23 (3 term)|216|2.86%|0.94%|Above (sig+)|Not available|-
+@ SEN - 2 or more suspensions
+2024/25 (3 term)|99|4.10%|2.46%|Close to average (non-sig)|No sig change|-
+2023/24 (3 term)|96|5.25%|2.37%|Above (non-sig)|No sig change|-
+2022/23 (3 term)|83|7.24%|2.01%|Above (sig+)|Not available|-
+## Achievement in phonics and at key stage 2
+### Reading, writing and maths
+P Data source: the DfE’s provisional 2026, final 2025, final 2024, final 2023 and final 2022 data
+! datayear|cohort|value_rounded|nat_value_rounded|banding_table_text|trend_text|sim_sch_value_rounded|sim_sch_banding_table_text|above_average_school_characteristics_table_text
+@ All pupils - Reading, writing and maths expected standard
+3-year|260|44%|62%|Below (sig-)|Not applicable|54%|Below (sig-)|Not applicable
+2026|91|34%|63%|Below (sig-)|No sig change|55%|Below (sig-)|-
+2025|90|49%|62%|Below (sig-)|No sig change|54%||-
+2024|79|51%|61%|Below (non-sig)|Not available|51%||-
+@ All pupils - Reading, writing and maths higher standard
+3-year|260|1%|8%|Below (sig-)|Not applicable|4%|Below (sig-)|Not applicable
+2026|91|0%|9%|Below (sig-)|No sig change|5%|Below (sig-)|-
+2025|90|0%|8%|Below (sig-)|No sig change|4%|Below (non-sig)|-
+2024|79|3%|8%|Below (non-sig)|Not available|3%||-
+@ All pupils - Reading expected standard
+3-year|260|65%|75%|Below (sig-)|Not applicable|68%|Below (non-sig)|Not applicable
+2026|91|61%|75%|Below (sig-)|No sig change|68%|Below (non-sig)|-
+2025|90|65%|75%|Below (sig-)|No sig change|68%||-
+2024|79|69%|74%|Close to average (non-sig)|Not available|67%||-
+@ All pupils - Reading higher standard
+3-year|260|19%|31%|Below (sig-)|Not applicable|23%|Below (non-sig)|Not applicable
+2026|91|15%|31%|Below (sig-)|No sig change|22%|Below (non-sig)|-
+2025|90|20%|33%|Below (sig-)|No sig change|24%|Below (non-sig)|-
+2024|79|24%|29%|Close to average (non-sig)|Not available|21%||-
+@ All pupils - Writing expected standard
+3-year|260|56%|72%|Below (sig-)|Not applicable|68%|Below (sig-)|Not applicable
+2026|91|44%|73%|Below (sig-)|Sig decrease|69%|Below (sig-)|-
+2025|90|64%|72%|Below (non-sig)|No sig change|67%||-
+2024|79|61%|72%|Below (sig-)|Not available|64%||-
+@ All pupils - Writing greater depth
+3-year|260|1%|13%|Below (sig-)|Not applicable|8%|Below (sig-)|Not applicable
+2026|91|0%|13%|Below (sig-)|No sig change|9%|Below (sig-)|-
+2025|90|0%|13%|Below (sig-)|No sig change|7%|Below (sig-)|-
+2024|79|3%|13%|Below (sig-)|Not available|6%|Below (non-sig)|-
+@ All pupils - Maths expected standard
+3-year|260|66%|74%|Below (sig-)|Not applicable|68%||Not applicable
+2026|91|62%|75%|Below (sig-)|No sig change|69%|Below (non-sig)|-
+2025|90|63%|74%|Below (sig-)|No sig change|67%||-
+2024|79|73%|73%|Close to average (non-sig)|Not available|66%|Above (non-sig)|-
+@ All pupils - Maths higher standard
+3-year|260|14%|26%|Below (sig-)|Not applicable|19%|Below (non-sig)|Not applicable
+2026|91|11%|27%|Below (sig-)|No sig change|20%|Below (non-sig)|-
+2025|90|14%|26%|Below (sig-)|No sig change|18%|Below (non-sig)|-
+2024|79|16%|24%|Below (non-sig)|Not available|16%||-
+@ All pupils - EGPS expected standard
+3-year|260|56%|73%|Below (sig-)|Not applicable|66%|Below (sig-)|Not applicable
+2026|91|52%|74%|Below (sig-)|No sig change|66%|Below (sig-)|-
+2025|90|51%|73%|Below (sig-)|Sig decrease|65%|Below (sig-)|-
+2024|79|68%|72%|Close to average (non-sig)|Not available|64%||-
+@ All pupils - EGPS higher standard
+3-year|260|15%|31%|Below (sig-)|Not applicable|23%|Below (sig-)|Not applicable
+2026|91|8%|30%|Below (sig-)|No sig change|22%|Below (sig-)|-
+2025|90|12%|30%|Below (sig-)|Sig decrease|21%|Below (non-sig)|-
+2024|79|27%|32%|Close to average (non-sig)|Not available|23%||-
+! datayear|cohort|value_rounded|nat_value_rounded|banding_table_text|other_nat_value_rounded|dis_gap_rounded|trend_text|sim_sch_value_rounded|sim_sch_banding_table_text|above_average_school_characteristics_table_text
+@ Disadvantaged pupils - Reading, writing and maths expected standard
+3-year|126|38%|47%|Below (sig-)|69%|-31|Not applicable|41%||Not applicable
+2026|43|26%|49%|Below (sig-)|70%|-45|Widening|41%|Below (non-sig)|-
+2025|45|39%|47%|Close to average (non-sig)|69%|-30|Widening|41%||-
+2024|38|50%|46%|Close to average (non-sig)|67%|-17|Not available|37%|Above (non-sig)|-
+@ Disadvantaged pupils - Reading expected standard
+3-year|126|62%|63%|Close to average (non-sig)|81%|-18|Not applicable|58%|Above (non-sig)|Not applicable
+2026|43|49%|63%|Below (non-sig)|81%|-32|Widening|56%|Below (non-sig)|-
+2025|45|61%|63%|Close to average (non-sig)|81%|-20|Widening|58%||-
+2024|38|79%|62%|Above (sig+)|80%|0|Not available|57%|Above (sig+)|-
+@ Disadvantaged pupils - Reading progress
+3-year|129|-2.2|-0.8|Below (sig-)|0.4|-2.6|Not applicable|-1.6||Not applicable
+2026|41|-3.6|-0.7|Below (sig-)|0.4|-4.0|No meaningful change|-1.3|Below (non-sig)|-
+2023|44|-3.1|-0.9|Below (sig-)|0.4|-3.6|Widening|-0.8|Below (non-sig)|High - FSM
+2022|44|0.0|-0.8|Close to average (non-sig)|0.4|-0.4|Not available|-0.6||High - FSM
+@ Disadvantaged pupils - Writing expected standard
+3-year|126|48%|59%|Below (sig-)|78%|-30|Not applicable|55%|Below (non-sig)|Not applicable
+2026|43|26%|60%|Below (sig-)|79%|-54|Widening|55%|Below (sig-)|-
+2025|45|56%|59%|Close to average (non-sig)|78%|-22|Widening|56%||-
+2024|38|65%|58%|Close to average (non-sig)|78%|-13|Not available|51%|Above (non-sig)|-
+@ Disadvantaged pupils - Writing progress
+3-year|129|-3.4|-0.7|Below (sig-)|0.4|-3.7|Not applicable|-1.4|Below (sig-)|Not applicable
+2026|41|-7.3|-0.5|Below (sig-)|0.3|-7.7|Widening|-0.9|Below (sig-)|-
+2023|44|-4.1|-0.7|Below (sig-)|0.4|-4.4|Widening|-0.8|Below (sig-)|High - FSM
+2022|44|1.0|-0.8|Close to average (non-sig)|0.4|0.6|Positive gap|-0.5||High - FSM
+@ Disadvantaged pupils - Maths expected standard
+3-year|126|57%|61%|Close to average (non-sig)|81%|-23|Not applicable|56%||Not applicable
+2026|43|44%|62%|Below (sig-)|82%|-38|Widening|56%|Below (non-sig)|-
+2025|45|59%|61%|Close to average (non-sig)|81%|-22|Widening|54%||-
+2024|38|71%|59%|Close to average (non-sig)|79%|-9|Not available|53%|Above (non-sig)|-
+@ Disadvantaged pupils - Maths progress
+3-year|128|-1.8|-1.0|Close to average (non-sig)|0.5|-2.3|Not applicable|-1.7||Not applicable
+2026|40|-5.2|-0.9|Below (sig-)|0.5|-5.7|Widening|-1.4|Below (sig-)|-
+2023|44|-2.1|-1.0|Close to average (non-sig)|0.5|-2.6|Widening|-0.9||High - FSM
+2022|44|1.6|-1.1|Above (sig+)|0.5|1.1|Positive gap|-1.1|Above (sig+)|High - FSM
+@ Disadvantaged pupils - EGPS expected standard
+3-year|126|47%|60%|Below (sig-)|79%|-32|Not applicable|54%|Below (non-sig)|Not applicable
+2026|43|41%|61%|Below (sig-)|80%|-39|No meaningful change|53%|Below (non-sig)|-
+2025|45|37%|60%|Below (sig-)|79%|-42|Widening|52%|Below (non-sig)|-
+2024|38|68%|59%|Close to average (non-sig)|78%|-11|Not available|52%|Above (non-sig)|-
+! datayear|cohort|value_rounded|nat_value_rounded|banding_table_text|sim_sch_value_rounded|sim_sch_banding_table_text|above_average_school_characteristics_table_text
+@ All pupils - Reading progress
+3-year|216|-1.9|0.0|Below (sig-)|-1.0|Below (non-sig)|Not applicable
+2026|78|-3.0|0.0|Below (sig-)|-0.6|Below (sig-)|-
+2023|72|-2.0|0.0|Below (sig-)|-0.5|Below (non-sig)|High - FSM
+2022|66|-0.3|0.0|Close to average (non-sig)|-0.4||High - FSM
+@ All pupils - Writing progress
+3-year|215|-2.9|0.0|Below (sig-)|-0.6|Below (sig-)|Not applicable
+2026|78|-5.7|0.0|Below (sig-)|0.2|Below (sig-)|-
+2023|72|-3.4|0.0|Below (sig-)|-0.2|Below (sig-)|High - FSM
+2022|65|1.0|0.0|Close to average (non-sig)|-0.3||High - FSM
+@ All pupils - Maths progress
+3-year|215|-1.0|0.0|Close to average (sig-)|-0.7||Not applicable
+2026|77|-3.5|0.0|Below (sig-)|-0.2|Below (sig-)|-
+2023|72|-0.6|0.0|Close to average (non-sig)|-0.2||High - FSM
+2022|66|1.5|0.0|Above (non-sig)|-0.6|Above (sig+)|High - FSM
+@ Low prior attainers - Reading progress
+2-year|48|-3.2|0.0|Below (sig-)|-0.2|Below (sig-)|Not applicable
+2023|19|-6.6|0.0|Below (sig-)|-0.2|Below (sig-)|High - FSM
+2022|29|-1.1|0.0|Close to average (non-sig)|0.1||High - FSM
+@ Middle prior attainers - Reading progress
+2-year|74|-0.6|0.0|Close to average (non-sig)|-0.7||Not applicable
+2023|43|-1.4|0.0|Below (non-sig)|-0.6||High - FSM
+2022|31|0.5|0.0|Close to average (non-sig)|-0.6||High - FSM
+@ High prior attainers - Reading progress
+2-year|32|0.4|0.0|Close to average (non-sig)|-0.6|Above (non-sig)|Not applicable
+2023|18|1.1|0.0|Close to average (non-sig)|-0.5|Above (non-sig)|High - FSM
+2022|14|-0.6|0.0|Close to average (non-sig)|-0.7||High - FSM
+@ Low prior attainers - Writing progress
+2-year|48|-2.3|0.0|Below (non-sig)|0.4|Below (non-sig)|Not applicable
+2023|19|-8.2|0.0|Below (sig-)|0.1|Below (sig-)|High - FSM
+2022|29|1.2|0.0|Close to average (non-sig)|0.2||High - FSM
+@ Middle prior attainers - Writing progress
+2-year|73|-0.2|0.1|Close to average (non-sig)|-0.2||Not applicable
+2023|43|-1.7|0.1|Below (non-sig)|0.0|Below (non-sig)|High - FSM
+2022|30|2.0|0.1|Above (non-sig)|-0.2|Above (non-sig)|High - FSM
+@ High prior attainers - Writing progress
+2-year|32|-2.7|0.0|Below (sig-)|-1.1|Below (non-sig)|Not applicable
+2023|18|-3.1|0.0|Below (non-sig)|-1.0|Below (non-sig)|High - FSM
+2022|14|-2.3|0.0|Below (non-sig)|-1.3||High - FSM
+@ Low prior attainers - Maths progress
+2-year|48|-1.1|0.0|Close to average (non-sig)|0.4||Not applicable
+2023|19|-4.4|0.0|Below (sig-)|0.0|Below (sig-)|High - FSM
+2022|29|0.9|0.0|Close to average (non-sig)|0.2||High - FSM
+@ Middle prior attainers - Maths progress
+2-year|74|1.4|0.0|Above (sig+)|-0.4|Above (sig+)|Not applicable
+2023|43|1.0|0.0|Close to average (non-sig)|-0.2||High - FSM
+2022|31|2.0|0.0|Above (non-sig)|-0.8|Above (sig+)|High - FSM
+@ High prior attainers - Maths progress
+2-year|32|0.1|0.0|Close to average (non-sig)|-0.7||Not applicable
+2023|18|-0.9|0.0|Close to average (non-sig)|-0.5||High - FSM
+2022|14|1.5|0.0|Above (non-sig)|-1.3|Above (non-sig)|High - FSM
+### Year 4 MTC score
+P Data source: the DfE’s final 2025, final 2024 and final 2023 data
+! datayear|cohort|value_rounded|nat_value_rounded|banding_table_text|trend_text|above_average_school_characteristics_table_text
+@ All pupils - Year 4 MTC score
+3-year|271|20.3|20.6|Close to average (non-sig)|Not applicable|Not applicable
+2025|93|20.8|21.0|Close to average (non-sig)|No sig change|-
+2024|90|20.6|20.6|Close to average (non-sig)|No sig change|-
+2023|88|19.5|20.2|Close to average (non-sig)|Not available|-
+### Phonics expected standard
+P Data source: the DfE’s provisional 2026, final 2025 and final 2024 data
+@ All pupils - Phonics expected standard
+3-year|232|77%|81%|Close to average (non-sig)|Not applicable|Not applicable
+2026|75|82%|82%|Close to average (non-sig)|No sig change|-
+2025|93|76%|80%|Close to average (non-sig)|No sig change|-
+2024|64|73%|80%|Below (non-sig)|Not available|-
+@ EYFS nationals
+^ Early years foundation stage profile area|National %
+! measure|value_rounded
+Good level of development|68.3
+Communication and language|79.5
+Literacy|70.5
+Mathematics|77.6

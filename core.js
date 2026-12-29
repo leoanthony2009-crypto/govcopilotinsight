@@ -1,6 +1,6 @@
 const VERSION='4.1 (November 2026)';
 /* IDSR releases this version has been checked against. An IDSR released after the last one still loads, with a warning. */
-const TESTED_RELEASES=['25 September 2026'];
+const TESTED_RELEASES=['25 September 2026','13 November 2026'];
 /* Ofsted suppresses cohorts of 5 or fewer in the IDSR; this tool uses the same line for small counts. */
 const SMALL=5;
 let SUPPRESS=true;                      // set by the app from the "Hide small numbers" box before analyse/render/export
@@ -28,6 +28,15 @@ const num=s=>{ if(s==null) return null; const t=unmark(normMinus(s)); if(SUPPRES
   if(!m){ UNREAD_N++; if(UNREAD.length<5&&!UNREAD.includes(t.slice(0,40))) UNREAD.push(t.slice(0,40)); return null; }
   return parseFloat(m[1]); };
 const isYear=s=>/^\d{4}/.test(s||'');
+/* Two different attendance figures carry the same measure name: the termly census ("2025/26 (2 term)") and the daily attendance
+   collection ("2025/26 (5 half terms)" in September 2026, "2025/26 (full year)" from November). They count different pupils, so
+   the daily figure is kept as a measure of its own and never stands in for the census one. */
+const DAILY_RE=/^\d{4}\/\d{2}\s*\((?:full year|[^)]*half[- ]terms?)\)$/i;
+/* The period labels this version understands. Any other label means the layout has moved on, and the file is refused. */
+const PERIOD_RE=/^(?:\d{4}|\d{4}\/\d{2}(?:\s*\(\d\s*terms?\))?|\d[- ]?(?:year|yr)s?(?:\s*(?:average|avg))?)$/i;
+/* The measures every briefing leans on: if one of these tables has lost a column, the file is refused. */
+const CORE_RE=/expected standard|higher standard|greater depth|MTC|progress|attainment 8|attendance|absence|suspension/i;
+const GROUP_RE=/^(?:All pupils|Disadvantaged(?: pupils)?|FSM6?|SEN|(?:Low|Middle|High) prior attainers)$/i;
 
 /* The IDSR publishes two separate things: a BAND (where the school sits in the national distribution) and, for most
    measures, a SIGNIFICANCE test against the national figure (sig+ / sig- / non-sig). They are kept apart here:
@@ -35,9 +44,10 @@ const isYear=s=>/^\d{4}/.test(s||'');
      sig  = '+' | '-' | null
      dir  = the direction headlines use: the significance sign when there is one, otherwise the band.
    So "Close to average (sig+)" is significantly ABOVE national (dir 2), never "below". */
+const NO_BAND_RE=/no data|not available|not applicable|small cohort|suppressed|low entries|low coverage|^-$/i;
 function bandInfo(text){
   const t=normMinus(text||'').toLowerCase();
-  if(!t||/no data|not available|not applicable|small cohort|suppressed|low entries|^-$/.test(t)) return null;
+  if(!t||NO_BAND_RE.test(t)) return null;
   const sig=/sig\s*\+/.test(t)?'+':/sig\s*-/.test(t)?'-':null;
   let band=null;
   if(/well above/.test(t)) band=2; else if(/well below/.test(t)) band=-2;
@@ -120,34 +130,42 @@ function parseIDSR(htmlString){
   const nextReasons=pred=>{ const i=tables.findIndex(t=>t.rows.some(r=>r.measure_type!=null&&pred(r.measure_type))); if(i<0) return []; const nt=tables.slice(i+1).find(t=>t.rows.some(r=>r.reason!=null)||t.rows.some(r=>r.measure_type!=null)); return nt&&nt.rows.some(r=>r.reason!=null)?reasons(nt):[]; };
   if(suspensions) suspensions.reasons=nextReasons(m=>/suspensions/i.test(m)); if(exclusions) exclusions.reasons=nextReasons(m=>/permanent exclusions/i.test(m));
   const apParas=paras.filter(p=>/Links to AP/i.test(p.heading)&&!/^Data source|^Back to/i.test(p.text)).map(p=>p.text);
+  /* Placements are listed in a table, one row for each provider. Only the fact that there are some is used, never the numbers. */
+  const apPlaced=tables.some(t=>/Links to AP/i.test(t.heading)&&t.rows.some(r=>r.ap_urn!=null&&r.provider_name));
 
   const annex=Object.create(null), measureSection=Object.create(null);
   /* Template fingerprint: how many measure tables were found, and how many of them were missing a column we rely on. */
-  const schema={candidates:0,tables:0,noValue:0,noNat:0,noBand:0,noCohort:0,disTables:0,noGap:0};
+  const schema={candidates:0,tables:0,noValue:0,noNat:0,noBand:0,noCohort:0,disTables:0,noGap:0,lostTables:[],partTables:[],unknownBands:[],unknownPeriods:[],clashes:[]};
+  const note=(k,v)=>{ if(schema[k].length<5&&!schema[k].includes(v)) schema[k].push(v); };
   const has=(t,k)=>t.rows.some(r=>r[k]!==undefined);
-  tables.forEach(t=>{ const m=t.heading.match(/^(.+?)\s[-–]\s(.+)$/); if(!m) return; schema.candidates++; if(!t.rows.some(r=>r.datayear!=null)) return;
+  tables.forEach(t=>{ const m=t.heading.match(/^(.+?)\s[-–]\s(.+)$/); if(!m){ if(has(t,'datayear')&&has(t,'value_rounded')) note('lostTables',t.heading); return; } schema.candidates++; if(!t.rows.some(r=>r.datayear!=null)){ if(t.rows.length&&GROUP_RE.test(m[1].trim())) note('lostTables',t.heading); return; }
     schema.tables++; if(!has(t,'value_rounded')) schema.noValue++; if(!has(t,'nat_value_rounded')) schema.noNat++; if(!has(t,'banding_table_text')) schema.noBand++; if(!has(t,'cohort')) schema.noCohort++;
     if(/^Disadvantaged/i.test(m[1])){ schema.disTables++; if(!has(t,'dis_gap_rounded')) schema.noGap++; }
     let group=m[1].trim(), measure=m[2].trim().replace(/^Reading, writing and maths/i,'RWM');
-    group=group.replace(/^Disadvantaged$/,'Disadvantaged pupils').replace(/^FSM6?$/,'FSM6');
+    const daily=/^attendance$/i.test(measure)&&t.rows.every(r=>!r.datayear||DAILY_RE.test(r.datayear)); if(daily) measure='Daily attendance';
+    group=group.replace(/^Disadvantaged$/,'Disadvantaged pupils'); if(!daily) group=group.replace(/^FSM$/,'FSM6');   // daily attendance uses current FSM, not FSM6
+    if(CORE_RE.test(measure)&&['value_rounded','nat_value_rounded','banding_table_text','cohort'].some(k=>!has(t,k))) note('partTables',t.heading);
+    t.rows.forEach(r=>{ if(!r.datayear) return; if(!PERIOD_RE.test(r.datayear)&&!DAILY_RE.test(r.datayear)) note('unknownPeriods',r.datayear);
+      [r.banding_table_text,r.sim_sch_banding_table_text].forEach(b=>{ if(b&&!SUPPRESSED_RE.test(b)&&!bandInfo(b)&&!NO_BAND_RE.test(b)) note('unknownBands',b); }); });
     const rows=t.rows.filter(r=>r.datayear).map(r=>({year:r.datayear,cohort:num(r.cohort),school:unmark(r.value_rounded),schoolN:num(r.value_rounded),nat:unmark(r.nat_value_rounded),natN:num(r.nat_value_rounded),band:bandInfo(r.banding_table_text),trend:r.trend_text||'',sim:r.sim_sch_value_rounded,simBand:bandInfo(r.sim_sch_banding_table_text),ctx:r.above_average_school_characteristics_table_text||'',natOther:unmark(r.other_nat_value_rounded),natOtherN:num(r.other_nat_value_rounded),gap:unmark(r.dis_gap_rounded),gapN:num(r.dis_gap_rounded)}));
     if(!safeKey(group)||!safeKey(measure)) return;
     annex[group]=annex[group]||Object.create(null);
     if(measureSection[measure]&&measureSection[measure]!==t.h2&&!/attendance|behaviour/i.test(t.h2)){ const tag=(t.h2.match(/key stage \d|16 to 18|phonics/i)||[t.h2])[0].toLowerCase(); measure=`${measure} (${tag})`; }
     measureSection[measure]=measureSection[measure]||t.h2;
-    if(annex[group][measure]){ const seen=new Set(annex[group][measure].map(r=>r.year)); rows.forEach(r=>{ if(!seen.has(r.year)) annex[group][measure].push(r); }); } else annex[group][measure]=rows; });
+    if(annex[group][measure]){ const seen=new Map(annex[group][measure].map(r=>[r.year,r])); rows.forEach(r=>{ const q=seen.get(r.year); if(!q) annex[group][measure].push(r); else if(q.school!==r.school||q.nat!==r.nat) note('clashes',`${t.heading}, ${r.year}`); }); } else annex[group][measure]=rows; });
 
   const provisional=paras.filter(p=>/achievement/i.test(p.h2)&&/provisional (\d{4})/i.test(p.text)).map(p=>p.text.match(/provisional (\d{4})/i)[1]);
   const eyfs=Object.create(null); const eyT=tables.find(t=>/EYFS/i.test(t.heading)&&t.rows.some(r=>r.measure!=null&&r.value_rounded!=null));
   if(eyT) eyT.rows.forEach(r=>{ if(r.measure) eyfs[r.measure]=num(r.value_rounded); });
 
-  return normaliseModel({school,provisional:[...new Set(provisional)],phase:{isSpecial,hasKS2,hasKS4,has16,achievementH2s},charYears,characteristics,yearGroups,sen,ethnicity,staffing,ygAbsence,suspensions,exclusions,ap:apParas,annex,measureSection,eyfs,schema,unread:UNREAD.slice(),unreadCount:UNREAD_N,generated:new Date().toISOString()});
+  return normaliseModel({school,provisional:[...new Set(provisional)],phase:{isSpecial,hasKS2,hasKS4,has16,achievementH2s},charYears,characteristics,yearGroups,sen,ethnicity,staffing,ygAbsence,suspensions,exclusions,ap:apParas,apPlaced,annex,measureSection,eyfs,schema,unread:UNREAD.slice(),unreadCount:UNREAD_N,generated:new Date().toISOString()});
 }
 
 /* One place that puts any model (parsed or the built-in example) into the shape the analysis relies on:
    bandings re-read from their published text, and rows ordered multi-year average first, then newest year first. */
 const yearKey=y=>isYear(y)?parseInt(y,10):-1;
 function normaliseModel(m){
+  Object.values(m.annex||{}).forEach(ms=>{ const a=ms['Attendance']; if(a&&a.some(r=>DAILY_RE.test(r.year))){ ms['Daily attendance']=(ms['Daily attendance']||[]).concat(a.filter(r=>DAILY_RE.test(r.year))); ms['Attendance']=a.filter(r=>!DAILY_RE.test(r.year)); if(!ms['Attendance'].length) delete ms['Attendance']; } });
   Object.values(m.annex||{}).forEach(ms=>Object.keys(ms).forEach(k=>{
     ms[k].forEach(r=>{ if(r.band&&r.band.text!=null) r.band=bandInfo(r.band.text); if(r.simBand&&r.simBand.text!=null) r.simBand=bandInfo(r.simBand.text); });
     ms[k]=ms[k].map((r,i)=>({r,i})).sort((a,b)=>(yearKey(b.r.year)-yearKey(a.r.year))||(a.i-b.i)).map(x=>x.r);
@@ -167,6 +185,13 @@ function validateModel(m){
     if(s.tables&&s.noValue===s.tables) fatal.push('The school-value column was not found in any table.');
     if(s.tables&&s.noNat===s.tables) fatal.push('The national-comparison column was not found in any table.');
     if(!special&&s.tables&&s.noBand===s.tables) fatal.push('The banding column was not found in any table.');
+    /* A file that is only partly in the known layout is refused as well: a briefing that quietly leaves out or mixes up results is worse than none. */
+    const some=a=>a.map(x=>`"${x}"`).join(', ');
+    if((s.lostTables||[]).length) fatal.push(`Some results tables could not be matched (for example ${some(s.lostTables.slice(0,2))}).`);
+    if((s.partTables||[]).length) fatal.push(`Some results tables have a column missing or renamed (for example ${some(s.partTables.slice(0,2))}).`);
+    if((s.unknownPeriods||[]).length) fatal.push(`Some results carry a year or term label this version does not know (${some(s.unknownPeriods.slice(0,3))}).`);
+    if((s.unknownBands||[]).length) fatal.push(`Some national comparisons use wording this version does not know (${some(s.unknownBands.slice(0,3))}).`);
+    if((s.clashes||[]).length) fatal.push(`Two tables give different figures for the same result (${some(s.clashes.slice(0,2))}).`);
     if(!fatal.length){
       if(s.noBand) warn.push(`${s.noBand} of ${s.tables} measure tables had no banding column and were read without a national banding.`);
       if(s.noNat) warn.push(`${s.noNat} of ${s.tables} measure tables had no national-comparison column.`);
@@ -178,11 +203,12 @@ function validateModel(m){
   if(m.unreadCount){ const n=m.unreadCount; warn.push(`${n} cell${n>1?'s':''} held something that is not a plain number (for example ${m.unread.map(x=>`"${x}"`).join(', ')}) and ${n>1?'were':'was'} treated as not available, not as a figure. Check those figures in the IDSR.`); }
   const MONTHS=['january','february','march','april','may','june','july','august','september','october','november','december'];
   const day=s=>{ const t=String(s||''); let x=t.match(/(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]{3,})\s+(\d{4})/); if(x){ const mo=MONTHS.findIndex(mn=>mn.startsWith(x[2].toLowerCase().slice(0,3))); return mo<0?NaN:(+x[3])*10000+(mo+1)*100+(+x[1]); } x=t.match(/(\d{4})-(\d{2})-(\d{2})/); if(x) return (+x[1])*10000+(+x[2])*100+(+x[3]); x=t.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); if(x) return (+x[3])*10000+(+x[2])*100+(+x[1]); return NaN; };
-  const rel=day(m.school&&m.school.release); const last=Math.max(...TESTED_RELEASES.map(day));
+  const rel=day(m.school&&m.school.release); const last=Math.max(...TESTED_RELEASES.map(day)), first=Math.min(...TESTED_RELEASES.map(day));
   if(!special&&m.phase&&m.phase.hasKS4&&!m.phase.hasKS2) warn.push('Secondary IDSRs have had little testing with this tool. Check each figure against the IDSR before sharing this briefing.');
   if(special) warn.push('Special schools are not yet supported. The IDSR publishes no national comparisons for them, so this briefing shows context, attendance and pupil profile only and has no achievement headlines.');
   if(isNaN(rel)) warn.push(`The IDSR's release date could not be read, so it cannot be confirmed that this is a release this version was checked against (${TESTED_RELEASES[TESTED_RELEASES.length-1]}). Check every figure against the IDSR.`);
   if(!isNaN(rel)&&rel>last) warn.push(`This IDSR was released on ${m.school.release}, after the latest release this version was checked against (${TESTED_RELEASES[TESTED_RELEASES.length-1]}). Ofsted may have changed the layout: check every figure against the IDSR.`);
+  if(!isNaN(rel)&&rel<first) warn.push(`This IDSR was released on ${m.school.release}, before the earliest release this version was checked against (${TESTED_RELEASES[0]}). Use the latest release if there is one, and check every figure against the IDSR.`);
   return {fatal,warn};
 }
 
@@ -261,7 +287,7 @@ const TOP_QUESTIONS=10;
 const QUESTION_TOKENS={A1:['avgLabel','these','figures','latest'],A2:['theseWere','year','avgLabel','figures'],A3:['subject','year','figures','sigNote','kPupils'],A3G:['subject','year','figures','sigNote','kPupils'],A3P:['subject','year','figures','sigNote'],
   A4:['figures'],A5:['avgLabel','these','figures'],A6:['theseGroups','figures'],A7:['school','nat','year'],A8:['school','nat','year'],A9:['school','band'],A10:['figures'],SIMB:['year','measure','school','sim'],SIMA:['year','measure','school','sim'],SP1:[],
   I1:['subject','subjectLc','gap','kPupils','n'],I2:['within'],I3:['pa','paNat','paNote','gaps'],I4:['value','la'],I5:['figures'],I6:['need','n'],I7:['value','band'],I8:['value'],I9:[],I10:['pa','paNat','paNote','susp','suspNat','suspNote'],I11:['figures'],I12:['pa','paNat','sigNote'],
-  B1:['groups','term'],B2:['groups','term'],B2D:['groups','term'],B3:['hot'],B4:['groups','repeat'],B5:['counts'],B6:['lead'],B7:['school','nat'],
+  B1:['groups','term'],B2:['groups','term'],B2D:['groups','term'],B3:['hot','year'],B4:['groups','repeat'],B5:['counts'],B6:['lead'],B7:['school','nat'],
   L1T:['statement'],L1S:['statement'],L1O:['statement'],L2:['statement','subjects'],L3:[],L4:['n','achLabel','pp'],L5:[],L6:['value','subjects','sigNote'],C1:['band','value','range'],E1:['gld','lit','math']};
 const latest=rows=>(rows||[]).filter(r=>isYear(r.year)&&r.schoolN!=null).sort((a,b)=>yearKey(b.year)-yearKey(a.year))[0];
 /* "2025/26 (1 term)" is a part-year figure: say so wherever it is quoted. "(3 term)" is a full year. */
@@ -294,7 +320,7 @@ function analyse(m){
   const achLabel=m.phase.hasKS4&&!m.phase.hasKS2?'key stage 4':m.phase.hasKS2?'key stage 2':'achievement';
 
   // ---- Attainment and progress measures (all pupils)
-  const BEHAV_KNOWN=/^(Attendance|Persistent absence|[12] or more suspensions)$/i;
+  const BEHAV_KNOWN=/^(Attendance|Daily attendance|Persistent absence|[12] or more suspensions)$/i;
   Object.keys(all).forEach(k=>{ if(BEHAV_RE.test(k)?!BEHAV_KNOWN.test(k):!ACH_RE.test(k)) notAnalysed.push(k); });
   const measureKeys=Object.keys(all).filter(k=>!BEHAV_RE.test(k)&&ACH_RE.test(k)).sort((a,b)=>orderOf(a)-orderOf(b));
   const attKeys=measureKeys.filter(k=>!PROG_RE.test(k)), progKeys=measureKeys.filter(k=>PROG_RE.test(k));
@@ -335,15 +361,15 @@ function analyse(m){
     if(ok.length&&ok.length>=behind.length) S(`Disadvantaged pupils (${y}, n = ${cnt(n)}${gapTag}) are at or above national non-disadvantaged pupils in ${ok.map(x=>x.short.replace(/ expected$/,'')).join(', ')} (gaps ${ok.map(x=>fmtGap(x.r.gapN,x.k)).join(', ')}).`,3,ok.map(x=>EV('Disadvantaged pupils',x.k,x.r)));
     if(behind.length){ Cn(`Disadvantaged pupils are behind national non-disadvantaged pupils in ${behind.map(x=>`${x.short.replace(/ expected$/,'')} (${fmtGap(x.r.gapN,x.k)})`).join(', ')} (${y}, n = ${cnt(n)}${gapTag}).`,3,behind.map(x=>EV('Disadvantaged pupils',x.k,x.r))); const w=[...behind].sort((a,b)=>a.r.gapN-b.r.gapN)[0]; F.dis={behind,w,n,onePupil}; }
     else if(ok.length) F.disOk={within};
-    disRows.forEach(x=>{ if(x.r.band&&x.r.band.sig&&!PROG_RE.test(x.k)) (x.r.band.dir>0?S:Cn)(`Disadvantaged ${x.short.replace(/ expected$/,'').toLowerCase()} ${x.r.school} vs ${x.r.nat} national disadvantaged – statistically significantly ${x.r.band.dir>0?'above':'below'} (${yearLabel(x.r.year)}).`,1,EV('Disadvantaged pupils',x.k,x.r)); }); }
+    disRows.forEach(x=>{ if(x.r.band&&x.r.band.sig&&!PROG_RE.test(x.k)) (x.r.band.dir>0?S:Cn)(`Disadvantaged ${(t=>/^(RWM|GPS)/.test(t)?t:t.toLowerCase())(x.short.replace(/ expected$/,''))} ${x.r.school} vs ${x.r.nat} national disadvantaged – statistically significantly ${x.r.band.dir>0?'above':'below'} (${yearLabel(x.r.year)}).`,1,EV('Disadvantaged pupils',x.k,x.r)); }); }
   /* Significant disadvantaged progress results are reported too (they were left out before). */
   Object.keys(dis).filter(k=>PROG_RE.test(k)).forEach(k=>{ const r=latest(dis[k]); if(r&&r.band&&r.band.sig) (r.band.dir>0?S:Cn)(`Disadvantaged pupils: ${nameOf(k)} ${r.school} in ${yearLabel(r.year)} (n = ${cnt(r.cohort)}) – statistically significantly ${r.band.dir>0?'above':'below'} national.`,1,EV('Disadvantaged pupils',k,r)); });
 
   // ---- Attendance and behaviour
   const groups=[['All pupils','all pupils'],['FSM6','FSM6 pupils'],['SEN','pupils with SEN']];
   const attLines=[];
-  groups.forEach(([g,label])=>{ const G=A[g]||{}; const att=(G['Attendance']||[]).filter(r=>!/half terms/.test(r.year)); const aL=latest(att); const daily=(G['Attendance']||[]).find(r=>/half terms/.test(r.year)); const full=k=>(G[k]||[]).filter(r=>!/half terms/.test(r.year)); const paL=maskFew(latest(full('Persistent absence'))); const s1=maskFew(latest(full('1 or more suspensions'))); const s2=maskFew(latest(full('2 or more suspensions')));
-    attLines.push({g,label,att:aL,daily,pa:paL,s1,s2});
+  groups.forEach(([g,label])=>{ const G=A[g]||{}; const aL=latest(G['Attendance']); const full=k=>G[k]||[]; const dayG=g==='FSM6'&&A['FSM']&&A['FSM']['Daily attendance']?'FSM':g, daily=((A[dayG]||{})['Daily attendance']||[])[0]; const paL=maskFew(latest(full('Persistent absence'))); const s1=maskFew(latest(full('1 or more suspensions'))); const s2=maskFew(latest(full('2 or more suspensions')));
+    attLines.push({g,label,att:aL,daily,dayLabel:dayG==='FSM'?'FSM pupils':label,pa:paL,s1,s2});
     if(paL&&paL.band){ const worse=paL.band.dir>0; const t=`Persistent absence of ${label} is ${paL.school} against ${paL.nat} nationally (${yearLabel(paL.year)}${termNote(paL.year)}, n = ${cnt(paL.cohort)})${worse?(paL.band.sig?' – statistically significantly higher':' – higher than national, not statistically significant'):paL.band.dir<0?(paL.band.sig?' – statistically significantly lower':' – lower than national'):''}${/Sig increase/i.test(paL.trend)?', and rising significantly':''}.`; const evp=EV(g,'Persistent absence',paL,'Attendance and behaviour'); if(worse){ Cn(t,paL.band.sig?1:4,evp); } else if(paL.band.dir<0) S(t,3,evp); }
     const evA=aL?EV(g,'Attendance',aL,'Attendance and behaviour'):null;
     if(aL&&aL.band&&aL.band.dir<0){ Cn(`Attendance of ${label} is ${aL.school} against ${aL.nat} nationally, below average (${yearLabel(aL.year)}${termNote(aL.year)})${/decline/i.test(aL.trend)?', and declining relative to the national trend':''}${aL.band.sig?' – statistically significantly below national':'; '+nsg(aL.band)}.`,3,evA); }
@@ -355,8 +381,8 @@ function analyse(m){
     if(pts.length>=2){ const last=pts[pts.length-1], prev=pts[pts.length-2]; const adjacent=last.i-prev.i===1; const missing=yrs.filter(y=>tot[y]==null).map(yearLabel); const shown=pts.map(p=>cnt(p.v)).join(' → '); const yrsTxt=pts.map(p=>yearLabel(p.y)).join(', ');
       const hid=v=>SUPPRESS&&v>0&&v<=SMALL; if(adjacent&&last.v>prev.v&&!hid(last.v)&&!hid(prev.v)){ const t=`Total suspensions ${shown} (${yrsTxt}${missing.length?`; ${missing.join(', ')} not published`:''}) – rising.${Math.max(...pts.map(p=>p.v))<50?' Small counts change a lot from year to year: read with caution.':''}`; F.suspRise=shown; Cn(t,4,{section:'Attendance and behaviour',group:'Whole school',measure:'Total number of suspensions',year:yrsTxt,cohort:null,school:shown,nat:'–',band:'count, not banded',trend:''}); } } }
   if(m.exclusions){ const yrs=m.exclusions.years, tot=Object.values(m.exclusions.rows)[0]||{}; const n=yrs.map(y=>tot[y]).filter(v=>v).reduce((a,b)=>a+b,0); if(n>0){ const small=SUPPRESS&&n<=SMALL; const rs=SUPPRESS?[]:(m.exclusions.reasons||[]).filter(r=>Object.values(r.byYear).some(v=>v)).map(r=>r.reason.toLowerCase()); const natRow=Object.entries(m.exclusions.rows).find(([k])=>/national/i.test(k)); const natVals=natRow?yrs.map(y=>natRow[1][y]).filter(v=>v!=null):[]; const natTxt=natVals.length?(natVals.every(v=>v===0)?'; the national average for this phase rounds to 0':`; national average ${natVals[natVals.length-1]}`):''; const span=yrs.length>1?` between ${yearLabel(yrs[0])} and ${yearLabel(yrs[yrs.length-1])}`:yrs.length?` in ${yearLabel(yrs[0])}`:''; const nTxt=small?`Permanent exclusions were recorded${span} (${SMALL} or fewer)`:`${n} permanent exclusion${n>1?'s':''}${span}`; Cn(`${nTxt}${rs.length?` (${rs.join('; ')})`:''}${natTxt}.`,2,{section:'Attendance and behaviour',group:'Whole school',measure:'Total number of permanent exclusions',year:yrs.map(yearLabel).join(', '),cohort:null,school:yrs.map(y=>tot[y]==null?'–':cnt(tot[y])).join(' → '),nat:natVals.join(' → ')||'–',band:'count, not banded',trend:''}); F.excl=small?`Permanent exclusions were recorded${span}`:`There ${n>1?'were':'was'} ${n} permanent exclusion${n>1?'s':''}${span}`; } }
-  if(m.ygAbsence&&m.ygAbsence.years){ const k=Object.keys(m.ygAbsence).find(k=>/10% and above/.test(k)); if(k){ const hot=m.ygAbsence.years.map(y=>({y,v:m.ygAbsence[k][y]})).filter(x=>x.v!=null&&x.v>=15); if(hot.length) F.hot=hot.map(x=>`${x.y.replace('Y','Year ')} (${x.v}%)`); } }
-  if(m.ap&&m.ap.some(t=>/\d/.test(t)&&!/no data/i.test(t))) F.ap=true;
+  if(m.ygAbsence&&m.ygAbsence.years){ const k=Object.keys(m.ygAbsence).find(k=>/10% and above/.test(k)); if(k){ const hot=m.ygAbsence.years.map(y=>({y,v:m.ygAbsence[k][y]})).filter(x=>x.v!=null&&x.v>=15); const dr=((A['All pupils']||{})['Daily attendance']||[])[0]; if(dr) F.hotYear=yearLabel(dr.year); if(hot.length) F.hot=hot.map(x=>`${x.y.replace('Y','Year ')} (${x.v}%)`); } }
+  if(m.apPlaced||m.ap&&m.ap.some(t=>/\d/.test(t)&&!/no data/i.test(t))) F.ap=true;
 
   // ---- Context / inclusion
   const ch=m.characteristics, y=m.charYears[m.charYears.length-1]; const val=n=>{ const o=ch[n]; return o&&o[y]?o[y]:null; };
@@ -370,7 +396,7 @@ function analyse(m){
   // ---- QUESTIONS (v4). The wording is in questions.js (QUESTION_BANK); the rules here decide which entries fire.
   //      One finding, one question: figures are merged by subject and by measure, and a compound rule absorbs its parts.
   //      A question never drops a caveat its figures carry: part-year, not statistically significant, no test published.
-  const ask=(id,data,o)=>{ const e=QUESTION_BANK[id]; if(!e) return null; let q=fillTemplate(e.q,data||{}); if(!q) return null; const brief=(e.brief&&fillTemplate(e.brief,data||{}))||q; if(o&&o.add) q+=' '+o.add;
+  const ask=(id,data,o)=>{ const e=QUESTION_BANK[id]; if(!e) return null; let q=fillTemplate(e.q,data||{}); if(!q) return null; const brief=(e.brief&&fillTemplate(e.brief,o&&o.briefFigures?Object.assign({},data,{figures:o.briefFigures}):data||{}))||q; /* a long list is cut short on the one-page view; the full list is in Version B */ if(o&&o.add) q+=' '+o.add;
     const item={id,area:e.area,q,brief,ev:e.ev,pri:o&&o.sig&&e.priSig!=null?e.priSig:e.pri,ref:e.ref}; questions.push(item); return item; };
   const fig=(x,r)=>`${x.short} ${r.school} vs ${r.nat}`;
   const usable=r=>r&&r.schoolN!=null&&r.natN!=null;
@@ -399,7 +425,7 @@ function analyse(m){
     let latestTxt=null; if(lat.length){ const yrs=[...new Set(lat.map(x=>yearLabel(x.row.year)))], note=sigNoteOf(lat.map(x=>x.row));
       const li=lat.map(x=>({text:fig(x,x.row)+(yrs.length>1?` in ${yearLabel(x.row.year)}`:'')+(!note&&x.row.band.sig?' (significant)':''),sig:!!x.row.band.sig,avg:false,order:orderOf(x.key)}));
       latestTxt=`${texts(li)} (${[yrs.length===1?yrs[0]:null,note||'the others not significant or not tested'].filter(Boolean).join('; ')})`; }
-    ask('A1',{avgLabel,these:plural(items.length,'this result is','these results are'),figures:joinList(items.map(i=>i.text)),latest:latestTxt},{add:simAdd(items.map(i=>i.key))}); }
+    ask('A1',{avgLabel,these:plural(items.length,'this result is','these results are'),figures:joinList(items.map(i=>i.text)),latest:latestTxt},{add:simAdd(items.map(i=>i.key)),briefFigures:items.length>6?joinList([...items.slice(0,4).map(i=>i.text),`${items.length-4} other measures`]):null}); }
   const a1Subjects=new Set(sigSubjects);
   [...latestAtt,...latestProg].forEach(x=>{ if(OWN_RE.test(x.key)&&usable(x.row)&&x.row.band&&x.row.band.dir<0&&fresh(x.row)){ belowSubjects.add(subjOf(x.key)); if(x.row.band.sig) sigSubjects.add(subjOf(x.key)); } });
   const dip=[...latestAtt,...latestProg].filter(x=>!OWN_RE.test(x.key)&&usable(x.row)&&x.row.band&&x.row.band.sig&&x.row.band.dir<0&&fresh(x.row)&&!a1Subjects.has(subjOf(x.key)));
@@ -459,7 +485,7 @@ function analyse(m){
     if(g.length) ask('B2',{groups:texts(g.map(o=>withNotes(o.x,o.x.att,o.i,[/decline/i.test(o.x.att.trend||'')?'declining against the national trend':null]))),term:sameTerm(g.map(o=>o.x.att))});
     const d=attLines.map((x,i)=>({x,i})).filter(o=>o.x.att&&o.x.att.schoolN!=null&&!tooFew(o.x.att)&&!lowA(o.x.att)&&/Relative decline/i.test(o.x.att.trend||''));
     if(d.length) ask('B2D',{groups:joinList(d.map(o=>`${qLabel(o.x)} (${o.x.att.school})`)),term:sameTerm(d.map(o=>o.x.att))}); }
-  if(F.hot) ask('B3',{hot:joinList(F.hot)});
+  if(F.hot) ask('B3',{hot:joinList(F.hot),year:F.hotYear});
   { const g=attLines.map((x,i)=>({x,i})).filter(o=>isAbove(o.x.s1)&&!(o.x.g==='SEN'&&i10));
     if(g.length) ask('B4',{groups:texts(g.map(o=>withNotes(o.x,o.x.s1,o.i,[o.x.s1.band.sig?null:nsg(o.x.s1.band)]))),repeat:g.some(o=>isAbove(o.x.s2))?'including repeat suspensions':null},{sig:g.some(o=>o.x.s1.band.sig)}); }
   if(F.suspRise) ask('B5',{counts:F.suspRise});
@@ -492,9 +518,9 @@ function analyse(m){
   const progTable=latestProg.map(x=>({name:x.name,school:(x.row.schoolN>0&&!/^\+/.test(x.row.school)?'+':'')+x.row.school,nat:x.row.nat,n:x.row.cohort,j:judge(x.row.band),year:yearLabel(x.row.year)}));
   const groupProgTable=groupProg.map(o=>({label:o.g,cells:o.cells.map(r=>r?{v:(r.schoolN>0&&!/^\+/.test(r.school)?'+':'')+r.school,j:judge(r.band)}:null)}));
   const disTable=disRows.map(x=>({name:x.short.replace(/ expected$/,' expected'),school:x.r.school,natDis:x.r.nat,natNon:x.r.natOther,gap:fmtGap(x.r.gapN,x.k),sig:x.r.band&&x.r.band.sig?x.r.band.dir:0,n:x.r.cohort,year:yearLabel(x.r.year)}));
-  const attendTable=attLines.filter(x=>x.att||x.pa||x.s1).map(x=>({label:x.label.charAt(0).toUpperCase()+x.label.slice(1),att:x.att,pa:x.pa,s1:x.s1,daily:x.daily}));
+  const attendTable=attLines.filter(x=>x.att||x.pa||x.s1).map(x=>({label:x.label.charAt(0).toUpperCase()+x.label.slice(1),att:x.att,pa:x.pa,s1:x.s1,daily:x.daily,dayLabel:x.dayLabel}));
   // trends
-  const series=(rows,lb)=>{ const rs=(rows||[]).filter(r=>isYear(r.year)&&r.schoolN!=null&&!/half terms/.test(r.year)).slice().reverse(); if(rs.length<2) return null; const last=rs[rs.length-1]; return {years:rs.map(r=>yearLabel(r.year)),values:rs.map(r=>(lb&&fewPupils(r)?HIDDEN_PCT:r.school)+(/\(1 term\)|\(2 term\)/.test(r.year)?'*':'')),comp:'national '+last.nat+(/\(1 term\)|\(2 term\)/.test(last.year)?'*':''),j:lb&&fewPupils(last)?null:judge(last.band,lb)}; };
+  const series=(rows,lb)=>{ const rs=(rows||[]).filter(r=>isYear(r.year)&&r.schoolN!=null).slice().reverse(); if(rs.length<2) return null; const last=rs[rs.length-1]; return {years:rs.map(r=>yearLabel(r.year)),values:rs.map(r=>(lb&&fewPupils(r)?HIDDEN_PCT:r.school)+(/\(1 term\)|\(2 term\)/.test(r.year)?'*':'')),comp:'national '+last.nat+(/\(1 term\)|\(2 term\)/.test(last.year)?'*':''),j:lb&&fewPupils(last)?null:judge(last.band,lb)}; };
   const trendGroups=[];
   const ksKeys=[...attKeys.filter(k=>/expected|attainment 8|grade/i.test(k)).slice(0,6),...progKeys.filter(k=>/progress 8/i.test(k))]; const ks=(ksKeys.length?ksKeys:attKeys.slice(0,6)).map(k=>({label:nameOf(k),...(series(all[k])||{})})).filter(t=>t.values); if(ks.length) trendGroups.push({title:'Attainment, all pupils',rows:ks});
   const gapKey=disKeys[0]; if(gapKey){ const gs=(dis[gapKey]||[]).filter(r=>isYear(r.year)&&r.gapN!=null).slice().reverse(); if(gs.length>=2) trendGroups[trendGroups.length?0:0]&&(trendGroups[0].rows.push({label:`Disadvantaged gap, ${shortOf(gapKey).replace(/ expected$/,'')}`,years:gs.map(r=>yearLabel(r.year)),values:gs.map(r=>fmtGap(r.gapN,gapKey)),comp:'vs national non-disadvantaged (+ = school disadvantaged ahead)',j:null})); }
@@ -554,7 +580,7 @@ function attendTableHTML(an,short){ const T=an.attendTable; if(!T.length) return
   const rows=T.map(r=>`<tr><td style="white-space:nowrap">${esc(r.label)}<br><span style="font-size:85%;color:#555">pupils counted: ${r.att?cnt(r.att.cohort):'–'} / ${r.s1?cnt(r.s1.cohort):'–'}</span></td>${['att','pa','s1'].map(k=>{ const y0=(T.find(x=>x[k])||{})[k]; return r[k]?`<td class="n">${esc(r[k].school)}</td><td class="n">${esc(r[k].nat)}${y0&&r[k].year!==y0.year?`<br><small>${esc(yearLabel(r[k].year))}</small>`:''}</td>`:'<td class="n">–</td><td class="n">–</td>'; }).join('')}</tr>`).join('');
   const yl=k=>{ const v=(T.find(r=>r[k])||{})[k]; return v?`<br><small>${esc(yearLabel(v.year)+termNote(v.year))}</small>`:''; };
   return `<table class="ab"><caption class="vh">Attendance and behaviour by pupil group</caption><thead><tr><th scope="col">Group</th><th class="n" scope="col">Attendance${yl('att')}</th><th class="n" scope="col">National</th><th class="n" scope="col">Persistent absence${yl('pa')}</th><th class="n" scope="col">National</th><th class="n" scope="col">Suspended at least once${yl('s1')}</th><th class="n" scope="col">National</th></tr></thead><tbody>${rows}</tbody></table>`; }
-function attendNote(m,an,short){ const T=an.attendTable; const d=T.filter(r=>r.daily).map(r=>`${r.label.replace('Pupils with ','')} ${r.daily.school} (national ${r.daily.nat})`); let s=short?'Census attendance and persistent absence; suspensions from the latest full year.':'Attendance and persistent absence from the DfE census; suspensions from the latest full year.'; if(d.length&&!short) s+=` Daily attendance collection this year: ${d.join(', ')}.`; if(m.ygAbsence&&m.ygAbsence.years){ const k=Object.keys(m.ygAbsence).find(k=>/10% and above/.test(k)); if(k){ const hot=m.ygAbsence.years.map(y=>({y,v:m.ygAbsence[k][y]})).filter(x=>x.v!=null&&x.v>=15); if(hot.length) s+=` Year groups with persistent absence of 15% or more this year: ${hot.map(x=>`${x.y.replace('Y','Year ')} (${x.v}%)`).join(', ')}.`; } } return s; }
+function attendNote(m,an,short){ const T=an.attendTable; const d=T.filter(r=>r.daily).map(r=>`${(r.dayLabel||r.label).replace(/^pupils with /i,'').replace(/^all/,'All')} ${r.daily.school} (national ${r.daily.nat})`), dy=(T.find(r=>r.daily)||{}).daily, when=dy?`in ${dy.year.replace(/\s*\(full year\)/i,', full year')}`:'in the daily attendance collection'; let s=short?'Census attendance and persistent absence; suspensions from the latest full year.':'Attendance and persistent absence from the DfE census; suspensions from the latest full year.'; if(d.length&&!short) s+=` Daily attendance collection ${when}: ${d.join(', ')}.`; if(m.ygAbsence&&m.ygAbsence.years){ const k=Object.keys(m.ygAbsence).find(k=>/10% and above/.test(k)); if(k){ const hot=m.ygAbsence.years.map(y=>({y,v:m.ygAbsence[k][y]})).filter(x=>x.v!=null&&x.v>=15); if(hot.length) s+=` Year groups with persistent absence of 15% or more${short?(dy?`, ${yearLabel(dy.year)}`:''):` ${when}`}: ${hot.map(x=>`${x.y.replace('Y','Year ')} (${x.v}%)`).join(', ')}.`; } } return s; }
 function profileItems(m,on){ const out=[]; if(m.sen.needs.length){ const byNeed=Object.create(null); m.sen.needs.forEach(n=>{ byNeed[n.need]=byNeed[n.need]||{s:0,e:0}; if(n.type==='EHCP') byNeed[n.need].e+=n.n||0; else byNeed[n.need].s+=n.n||0; }); const tops=Object.entries(byNeed).sort((a,b)=>(b[1].s+b[1].e)-(a[1].s+a[1].e)).slice(0,2).map(([k,v])=>`${k.toLowerCase()} (${cnt(v.s)} at SEN support, ${cnt(v.e)} with EHC plans)`); out.push(`SEN register: ${cnt(m.sen.support)} pupils at SEN support and ${cnt(m.sen.ehcp)} with an EHC plan; main primary needs are ${tops.join(' and ')}.${m.sen.alsoFsmCla!=null?` ${cnt(m.sen.alsoFsmCla)} pupils with SEN are also FSM6 or looked after.`:''}${m.sen.resourced?` ${m.sen.resourced}.`:''}`); }
   if(m.yearGroups.length){ const f=m.yearGroups.filter(g=>g.fsm6!=null), e=m.yearGroups.filter(g=>g.eal!=null); const mn=(a,k)=>a.reduce((x,g)=>g[k]<x[k]?g:x), mx=(a,k)=>a.reduce((x,g)=>g[k]>x[k]?g:x); const tot=k=>m.yearGroups.some(g=>g[k]==null)?'not published for every year group':cnt(m.yearGroups.reduce((a,g)=>a+g[k],0)); const ranges=[f.length?(Math.round(mn(f,'fsm6').fsm6)===Math.round(mx(f,'fsm6').fsm6)?`FSM6 is ${Math.round(mn(f,'fsm6').fsm6)}% in every year group shown`:`FSM6 ranges from ${Math.round(mn(f,'fsm6').fsm6)}% (${mn(f,'fsm6').yg}) to ${Math.round(mx(f,'fsm6').fsm6)}% (${mx(f,'fsm6').yg})`):'',e.length?(Math.round(mn(e,'eal').eal)===Math.round(mx(e,'eal').eal)?`EAL is ${Math.round(mn(e,'eal').eal)}% in every year group shown`:`EAL from ${Math.round(mn(e,'eal').eal)}% (${mn(e,'eal').yg}) to ${Math.round(mx(e,'eal').eal)}% (${mx(e,'eal').yg})`):''].filter(Boolean).join('; '); out.push(`By year group: ${ranges?ranges+'. ':''}Children in need: ${tot('cin')}; looked-after children: ${tot('cla')}; young carers: ${tot('yc')}.`); }
   if(m.ethnicity.length){ const top=[...m.ethnicity].filter(x=>x.school!=null).sort((a,b)=>b.school-a.school).slice(0,3).map(x=>`${x.group} ${x.school}%`); if(top.length) out.push(`Largest ethnic groups: ${top.join(', ')}.`); }

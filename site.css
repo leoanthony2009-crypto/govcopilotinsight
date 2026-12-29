@@ -147,7 +147,8 @@ p{margin:0 0 14px}
 .status{min-height:1.4em;font-weight:700;margin:8px 0 0}
 
 /* forms */
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* Spam trap: display:none, so it is neither seen, tabbed to nor announced by a screen reader. */
+.hp{display:none}
 .btn[disabled]{opacity:.6;cursor:progress}
 form.enq{display:grid;gap:18px;max-width:40em}
 .enq label{display:block;font-weight:700;margin:0 0 6px}

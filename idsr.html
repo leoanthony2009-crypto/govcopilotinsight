@@ -62,7 +62,7 @@ h2.step::before{content:counter(step);flex:none;display:inline-flex;align-items:
 .row{display:flex;gap:8px;flex-wrap:wrap}
 button{font:inherit;font-family:var(--ui);font-weight:700;padding:10px 16px;min-height:48px;border-radius:8px;border:2px solid var(--control);background:var(--panel);color:var(--fg);cursor:pointer}
 button:hover{border-color:var(--accent)}
-button:focus-visible,.drop:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #C4AE7A;outline-offset:2px;box-shadow:0 0 0 5px #2B4058}
+button:focus-visible,summary:focus-visible,.tscroll:focus-visible,.drop:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #C4AE7A;outline-offset:2px;box-shadow:0 0 0 5px #2B4058}
 .topbar a:focus-visible{outline:3px solid #C4AE7A;outline-offset:2px}
 button.primary,a.btn.primary{background:var(--btn);color:var(--accent-ink);border-color:var(--btn)}
 button.primary:hover:not([disabled]),a.btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
@@ -366,6 +366,7 @@ details.help ol{margin:6px 0 0;padding-left:18px}
       <button id="btnReset" type="button">Regenerate</button>
       <button id="btnCopy" type="button">Copy as text</button>
     </div>
+    <p class="note" id="editHelp"><b>Changing the wording.</b> For a PDF: choose Edit text, make your changes, then Print / save as PDF. For Word: download the Word file and edit it in Word. Changes made on this page are not carried into the Word file.</p>
     <p class="note" id="printHint"></p>
 
     <hr>
@@ -377,8 +378,8 @@ details.help ol{margin:6px 0 0;padding-left:18px}
 
     <hr>
     <details class="help about-box"><summary>How it's checked</summary>
-    <p class="note"><b>Checked against the IDSR.</b> <span id="checkedLine"></span> If your IDSR is newer than that, the briefing still loads but carries a warning.</p>
-    <p class="note"><b>Tested before each release.</b> At this version, 81 rule tests and 140 browser tests pass. They cover the number reader, banding and significance rules, small-number hiding, the wording of every governor question across 600 varied sets of results, files that should be refused and files built to cause harm. It has not yet been validated against a large set of real IDSRs.</p>
+    <p class="note"><b>Checked against the IDSR.</b> <span id="checkedLine"></span> The November check used <a href="https://idsr.ofsted.gov.uk/exampleprimary">Ofsted's own fictional primary school</a>. If your IDSR is newer than that, the briefing still loads but carries a warning. If its tables, columns or labels do not match the layout this version knows, no briefing is made.</p>
+    <p class="note"><b>Tested before each release.</b> At this version, 84 rule tests and 151 browser tests pass. They cover the number reader, banding and significance rules, small-number hiding, the wording of every governor question across 600 varied sets of results, files that should be refused and files built to cause harm. It has not yet been validated against a large set of real IDSRs.</p>
     <p class="note"><b>For data protection officers.</b> The page is static. The IDSR is opened by the browser on the user's own device and is never transmitted: the site's security policy stops this page sending data to any other site in the background, the code contains nothing that sends it to ours, and there are no cookies, analytics scripts or accounts. The supplier therefore never receives the school's data. Before first use, users sign up on a separate page with their name, school, role and email; this page then reads one marker in the browser's local storage, holding only the date of sign-up, so that it does not ask again. The marker is never sent anywhere. The site is hosted on Netlify, which, like any web host, keeps ordinary visit logs (such as the IP address and time of each visit).</p>
     <p class="note"><b>How the headlines are made.</b> Every rule is written out in the <a href="/method">method note</a>, with one headline traced from the IDSR row to the sentence.</p>
     <p class="note"><b>Who built it.</b> Built by a serving headteacher, so that governors can use the IDSR without reading all of it.</p>
