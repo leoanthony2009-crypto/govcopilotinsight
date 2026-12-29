@@ -1,4 +1,4 @@
-/* BLOOM ecosystem compact panel 1.2.0. Quiet version for the foot of a home page. Needs bloom-tokens.css. No scripts. */
+/* BLOOM ecosystem compact panel 1.2.1. Quiet version for the foot of a home page. Needs bloom-tokens.css. No scripts. */
 .bec{font-family:var(--bf-font-sans);color:var(--bf-ink);padding-block:2rem;border-top:1px solid var(--bf-rule)}
 .bec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1.5rem;margin-bottom:1rem}
 .bec h2{margin:0;font:600 1.375rem/1.25 var(--bf-font-serif);color:var(--bf-ink)}
