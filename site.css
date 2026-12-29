@@ -236,3 +236,5 @@ form.enq{display:grid;gap:18px;max-width:40em}
 .acc[open]{padding-bottom:10px}
 .acc-tools{margin:18px 0 0}
 @media print{.acc>summary::after,.acc-tools{display:none}}
+
+.nowrap{white-space:nowrap}
