@@ -4,7 +4,7 @@
     python3 tests/make-logo.py
 
 The symbol is the G block: a printing block with a serif G on its face, built exactly like
-the BLOOM Learning Labs B block and the AISG A block, in GovernorBrief's own colours.
+the BLOOM Learning Labs B block and in the same colours: ink navy, ivory and teal.
 Beside it the name is set in Source Serif 4, then a hairline, then the strapline in Source Sans 3.
 One-colour versions for single-colour printing are written to brand/mono/.
 
@@ -23,7 +23,8 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MIDNIGHT, WHITE = "#2b4058", "#ffffff"
+# Learning Labs block colours: ink on light, ivory on dark, and the square behind the icons.
+MIDNIGHT, WHITE, TILE = "#162b3c", "#f7f5f0", "#15293a"
 NAME = "GovernorBrief"
 STRAP = "From Information to Assurance"
 
@@ -84,12 +85,12 @@ def letter(cap, base):
 
 
 G = letter(53, 93.1)
-ON_DARK = dict(out="#ffffff", lid="#46607d", acc="#c4ae7a", face="#354d68", flute=MIDNIGHT)
-ON_LIGHT = dict(out=MIDNIGHT, lid="#e9e3d3", acc="#8c7439", face="#ffffff", flute="#f4f6f9")
+ON_DARK = dict(out=WHITE, lid="#24415a", acc="#2db5a8", face="#1b3347", flute=TILE)
+ON_LIGHT = dict(out=MIDNIGHT, lid="#e6e1d4", acc="#157a70", face="#ffffff", flute="#f7f5f0")
 
 
 def one_colour(ink):
-    paper = "#ffffff" if ink != WHITE else "none"
+    paper = "#ffffff" if ink != "#ffffff" else "none"
     return dict(out=ink, lid=paper, acc=ink, face=paper, flute=paper)
 
 
@@ -109,11 +110,13 @@ def block(c):
 def favicon():
     """The block redrawn on a 32 x 32 pixel grid for browser tabs: no fine lines, a larger G,
     and the front face sitting exactly on pixel boundaries at 32 px."""
-    size = 14 / SERIF.cap
-    _, lo, hi = run("G", SERIF, size, 0, 25)
-    g = run("G", SERIF, size, 18.5 - (lo + hi) / 2, 25)[0]
-    return (f'<path d="M4 7 24 5 29 9H9Z" fill="#c4ae7a"/><path d="M4 7 9 9V29L4 25Z" fill="#c4ae7a"/>'
-            f'<path d="M9 9H28V28H9Z" fill="#ffffff"/><path d="{g}" fill="{MIDNIGHT}" stroke="{MIDNIGHT}" stroke-width=".5"/>')
+    size = 13 / SERIF.cap
+    _, lo, hi = run("G", SERIF, size, 0, 25.5)
+    g = run("G", SERIF, size, 18 - (lo + hi) / 2, 25.5)[0]
+    o, a, f = ON_DARK["out"], ON_DARK["acc"], ON_DARK["face"]
+    return (f'<path d="M2 5 26 2 30 8H6Z" fill="{a}"/><path d="M2 5 6 8V30L2 26Z" fill="{o}"/>'
+            f'<path d="M6 8H30V30H6Z" fill="{o}"/><path d="M8 10H28V28H8Z" fill="{f}"/>'
+            f'<path d="{g}" fill="{o}" stroke="{o}" stroke-width=".6"/>')
 
 
 # ---------------------------------------------------------------- lockups
@@ -133,6 +136,8 @@ def svg(w, h, body, label, bg=None):
 
 def lockup(kind, ink, bg=None, pad=0, mono=False):
     """kind: 'primary' (block and name), 'full' (with hairline and strapline), 'wordmark' (name only)."""
+    if mono and ink == WHITE:
+        ink = "#ffffff"
     c = one_colour(ink) if mono else (ON_DARK if ink == WHITE else ON_LIGHT)
     base = 58 + SERIF.cap * NAME_SIZE / 2
     if kind == "wordmark":
@@ -149,7 +154,7 @@ def lockup(kind, ink, bg=None, pad=0, mono=False):
     return svg(w + 2 * pad, H + 2 * pad, f'<g transform="translate({pad} {pad})">{"".join(parts)}</g>', NAME + (". " + STRAP + "." if kind == "full" else ""), bg)
 
 
-def tile(scale, c=ON_DARK, bg=MIDNIGHT, rx=0):
+def tile(scale, c=ON_DARK, bg=TILE, rx=0):
     """The block alone on a 100-unit square, `scale` being the share of the height it fills."""
     k = scale * 100 / 96
     r = f'<rect width="100" height="100" rx="{rx}" fill="{bg}"/>' if bg else ""
@@ -195,14 +200,14 @@ def main():
     write("logo-header-white.svg", lockup("primary", WHITE))
     write("logo-lockup-light.svg", lockup("full", MIDNIGHT))
     write("logo-lockup-white.svg", lockup("full", WHITE))
-    write("logo-lockup-dark.svg", lockup("full", WHITE, bg=MIDNIGHT, pad=35))
+    write("logo-lockup-dark.svg", lockup("full", WHITE, bg="#163047", pad=35))
     write("logo-mark.svg", tile(.78, rx=18))
     write("logo-mark-white.svg", tile(.96, bg=None))
     write("logo-mark-midnight.svg", tile(.96, ON_LIGHT, bg=None))
 
     # browser and phone icons
     write("favicon.svg", f'<svg role="img" aria-label="{NAME}" xmlns="http://www.w3.org/2000/svg" width="32" height="32" '
-          f'viewBox="0 0 32 32"><title>{NAME}</title><rect width="32" height="32" rx="6" fill="{MIDNIGHT}"/>{favicon()}</svg>\n')
+          f'viewBox="0 0 32 32"><title>{NAME}</title><rect width="32" height="32" rx="6" fill="{TILE}"/>{favicon()}</svg>\n')
     write("icon-square.tmp.svg", tile(.74))      # phones round the corners themselves
     for n in (16, 32, 48):
         png("favicon.svg", f"favicon-{n}.png", n, n)
@@ -227,7 +232,7 @@ def main():
         write(f"brand/mono/{name}-white.svg", lockup(kind, WHITE, mono=True))
         write(f"brand/mono/{name}-black.svg", lockup(kind, "#000000", mono=True))
     write("brand/mono/symbol-midnight.svg", tile(.96, one_colour(MIDNIGHT), bg=None))
-    write("brand/mono/symbol-white.svg", tile(.96, one_colour(WHITE), bg=None))
+    write("brand/mono/symbol-white.svg", tile(.96, one_colour("#ffffff"), bg=None))
 
     render()
     os.remove(os.path.join(ROOT, "icon-square.tmp.svg"))

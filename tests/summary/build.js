@@ -31,7 +31,7 @@ const num = (ref) => (t) => new Paragraph({ numbering: { reference: ref, level: 
 // ---- banner: the site header as a full-width midnight band
 const logo = fs.readFileSync(__dirname + '/logo-header-white.png');
 const banner = new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [W], layout: TableLayoutType.FIXED,
-  rows: [new TableRow({ children: [new TableCell({ width: { size: W, type: WidthType.DXA }, margins: { top: 200, bottom: 200, left: 240, right: 240 }, shading: { type: ShadingType.CLEAR, fill: MID, color: 'auto' },
+  rows: [new TableRow({ children: [new TableCell({ width: { size: W, type: WidthType.DXA }, margins: { top: 200, bottom: 200, left: 240, right: 240 }, shading: { type: ShadingType.CLEAR, fill: '163047', color: 'auto' },
     borders: { top: none, left: none, right: none, bottom: { style: BorderStyle.SINGLE, size: 24, color: BRASS } },
     children: [new Paragraph({ spacing: { before: 0, after: 0 }, children: [new ImageRun({ type: 'png', data: logo, transformation: { width: 234, height: 48 }, altText: { title: 'GovernorBrief', description: 'GovernorBrief', name: 'GovernorBrief logo' } })] })] })] })] });
 
