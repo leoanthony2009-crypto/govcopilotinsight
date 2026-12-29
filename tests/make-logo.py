@@ -3,14 +3,16 @@
 
     python3 tests/make-logo.py
 
-The B is digital teal on light backgrounds and warm brass on dark ones. One-colour
-versions for single-colour printing are written to brand/mono/.
+The symbol is the G block: a printing block with a serif G on its face, built exactly like
+the BLOOM Learning Labs B block and the AISG A block, in GovernorBrief's own colours.
+Beside it the name is set in Source Serif 4, then a hairline, then the strapline in Source Sans 3.
+One-colour versions for single-colour printing are written to brand/mono/.
 
-Needs: fonttools, brotli, uharfbuzz, Pillow (pip) and rsvg-convert (librsvg).
-The wordmark is drawn from the site's own Plus Jakarta Sans files and saved as
-outlines, so the logos never depend on a font being installed.
+Needs: fonttools, brotli, uharfbuzz, Pillow and playwright (pip). Set CHROMIUM to a browser
+path if playwright has none of its own. The lettering is saved as outlines, so the logos
+never depend on a font being installed.
 """
-import io, math, os, subprocess
+import io, os
 
 import uharfbuzz as hb
 from fontTools.pens.boundsPen import BoundsPen
@@ -18,107 +20,109 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from PIL import Image
+from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MIDNIGHT, TEAL, BRASS, WHITE = "#102d3b", "#247e84", "#c4ae7a", "#ffffff"
+MIDNIGHT, WHITE = "#2b4058", "#ffffff"
 NAME = "GovernorBrief"
-STRAP = "From Information to Assurance."
-
-# ---------------------------------------------------------------- symbol
-# Drawn in a 100 x 100 box; the ring fills 10..90.
-STANDARD = dict(theta=62, bar_to=72, stem=38, top=28, bot=72, r=11, hx=46.5, hx2=48, sw=8)
-
-
-def favicon_symbol(ring, b):
-    """The symbol redrawn on a 32 x 32 pixel grid for browser tabs. Every straight edge
-    (the B's stem and bars, the G's crossbar) sits exactly on a pixel boundary at 32 px,
-    and on a half pixel at 16 px, which is the sharpest a 1.5 px line can be."""
-    R, c, sw = 12, 16.5, 3
-    sx = c + R * math.cos(math.radians(62))
-    sy = c - R * math.sin(math.radians(62))
-    st = f'fill="none" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round"'
-    g = f'<path d="M{sx:.2f},{sy:.2f} A{R},{R} 0 1 0 {c + R},{c} L25,{c}" stroke="{ring}" {st}/>'
-    bb = (f'<path d="M12.5,10.5 V22.5 M12.5,10.5 H16.5 a3,3 0 0 1 0,6 H12.5 M16.5,16.5 H17.5 '
-          f'a3,3 0 0 1 0,6 H12.5" stroke="{b}" {st}/>')
-    return g + bb
-
-
-def symbol(p, ring, b=None):
-    """The G ring (open at the upper right, short crossbar) and the B inside it."""
-    b = b or ring
-    R = p.get("R", 36)
-    by = p.get("bar_y", 50)
-    sx = 50 + R * math.cos(math.radians(p["theta"]))
-    sy = 50 - R * math.sin(math.radians(p["theta"]))
-    mid = (p["top"] + p["bot"]) / 2
-    st = f'fill="none" stroke-width="{p["sw"]}" stroke-linecap="round" stroke-linejoin="round"'
-    g = f'<path d="M{sx:.2f},{sy:.2f} A{R},{R} 0 1 0 {50 + R},50 L{50 + R},{by} L{p["bar_to"]},{by}" stroke="{ring}" {st}/>'
-    bb = (f'<path d="M{p["stem"]},{p["top"]} V{p["bot"]} M{p["stem"]},{p["top"]} H{p["hx"]} '
-          f'a{p["r"]},{p["r"]} 0 0 1 0,{2 * p["r"]} H{p["stem"]} M{p["hx"]},{mid} H{p["hx2"]} '
-          f'a{p["r"]},{p["r"]} 0 0 1 0,{2 * p["r"]} H{p["stem"]}" stroke="{b}" {st}/>')
-    return g + bb
+STRAP = "From Information to Assurance"
 
 
 # ---------------------------------------------------------------- lettering
 class Face:
-    def __init__(self, weight):
-        path = os.path.join(ROOT, "fonts", f"plus-jakarta-sans-{weight}.woff2")
-        self.tt = TTFont(path)
+    def __init__(self, file):
+        self.tt = TTFont(os.path.join(ROOT, "fonts", file + ".woff2"))
         buf = io.BytesIO()
         self.tt.flavor = None
         self.tt.save(buf)
         self.hb = hb.Font(hb.Face(buf.getvalue()))
         self.glyphs = self.tt.getGlyphSet()
         self.order = self.tt.getGlyphOrder()
-        self.cap = self.tt["OS/2"].sCapHeight
+        self.em = self.tt["head"].unitsPerEm
+        self.cap = self.tt["OS/2"].sCapHeight / self.em
 
 
-FACES = {}
+SERIF, SANS = Face("source-serif-4-600"), Face("source-sans-3-400")
 
 
-def face(w):
-    if w not in FACES:
-        FACES[w] = Face(w)
-    return FACES[w]
-
-
-def run(text, weight, size, x, baseline, tracking=0.0):
-    """Outline one run of text. Returns (path data, x after the run, ink left, ink right)."""
-    f = face(weight)
+def run(text, f, size, x, baseline, tracking=0.0):
+    """Outline one run of text. Returns (path data, ink left, ink right)."""
     buf = hb.Buffer()
     buf.add_str(text)
     buf.guess_segment_properties()
     hb.shape(f.hb, buf, {"kern": True, "liga": False})
-    k = size / 1000
+    k = size / f.em
     out, pen_x, lo, hi = [], x, None, None
     for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
         name = f.order[info.codepoint]
-        ox = pen_x + pos.x_offset * k
-        t = (k, 0, 0, -k, ox, baseline)
+        t = (k, 0, 0, -k, pen_x + pos.x_offset * k, baseline)
         sp = SVGPathPen(f.glyphs, ntos=lambda v: f"{v:.2f}".rstrip("0").rstrip("."))
         f.glyphs[name].draw(TransformPen(sp, t))
-        d = sp.getCommands()
-        if d:
-            out.append(d)
+        if sp.getCommands():
+            out.append(sp.getCommands())
             bp = BoundsPen(f.glyphs)
             f.glyphs[name].draw(TransformPen(bp, t))
             lo = bp.bounds[0] if lo is None else min(lo, bp.bounds[0])
             hi = bp.bounds[2] if hi is None else max(hi, bp.bounds[2])
         pen_x += pos.x_advance * k + tracking * size
-    return "".join(out), pen_x, lo, hi
+    return "".join(out), lo, hi
 
 
-def wordmark(size, x, baseline):
-    """'Governor' in medium, 'Brief' in bold, so the two words separate without a space."""
-    d1, x1, lo, _ = run("Governor", 500, size, x, baseline, -0.012)
-    d2, x2, _, hi = run("Brief", 700, size, x1 + 0.004 * size, baseline, -0.012)
-    return d1 + d2, lo, hi
+def set_at(text, f, size, left, baseline, tracking=0.0):
+    """The same, with the ink starting exactly at `left`. Returns (path data, ink right)."""
+    _, lo, _ = run(text, f, size, 0, baseline, tracking)
+    d, _, hi = run(text, f, size, left - lo, baseline, tracking)
+    return d, hi
+
+
+# ---------------------------------------------------------------- the G block
+# Same grid and shapes as the B and A blocks: the block fills x 14..107, y 14..110.
+def letter(cap, base):
+    size = cap / SERIF.cap
+    _, lo, hi = run("G", SERIF, size, 0, base)
+    return run("G", SERIF, size, 67 - (lo + hi) / 2, base)[0]
+
+
+G = letter(53, 93.1)
+ON_DARK = dict(out="#ffffff", lid="#46607d", acc="#c4ae7a", face="#354d68", flute=MIDNIGHT)
+ON_LIGHT = dict(out=MIDNIGHT, lid="#e9e3d3", acc="#8c7439", face="#ffffff", flute="#f4f6f9")
+
+
+def one_colour(ink):
+    paper = "#ffffff" if ink != WHITE else "none"
+    return dict(out=ink, lid=paper, acc=ink, face=paper, flute=paper)
+
+
+def block(c):
+    o, a = c["out"], c["acc"]
+    return (f'<path d="M20.2 94.1 32 107.1H101" fill="none" stroke="{o}" stroke-opacity=".16" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<polygon points="18.2,22.6 89.2,18.6 102,29.6 32,29.6" fill="{c["lid"]}" stroke="{o}" stroke-width="4.5" stroke-linejoin="round"/>'
+            f'<path d="M27.2 23.4 83.2 20.2" fill="none" stroke="{a}" stroke-width="2.6" stroke-linecap="round" stroke-opacity=".85"/>'
+            f'<polygon points="18.2,22.6 32,29.6 32,103.6 18.2,91.6" fill="{o}" stroke="{o}" stroke-width="4.5" stroke-linejoin="round"/>'
+            f'<path d="M24.6 33.1V90.6" fill="none" stroke="{c["flute"]}" stroke-opacity=".3" stroke-width="1.6" stroke-linecap="round"/>'
+            f'<rect x="31" y="28.6" width="72" height="76" rx="3.5" fill="{c["face"]}" stroke="{o}" stroke-width="4.5" stroke-linejoin="round"/>'
+            f'<rect x="36.5" y="34.1" width="61" height="65" rx="1.5" fill="none" stroke="{a}" stroke-opacity=".28" stroke-width="1.3"/>'
+            f'<path d="{G}" transform="translate(2.4 2.2)" fill="{a}" fill-opacity=".28"/>'
+            f'<path d="{G}" fill="{o}" stroke="{o}" stroke-width="1.2" stroke-linejoin="round"/>')
+
+
+def favicon():
+    """The block redrawn on a 32 x 32 pixel grid for browser tabs: no fine lines, a larger G,
+    and the front face sitting exactly on pixel boundaries at 32 px."""
+    size = 14 / SERIF.cap
+    _, lo, hi = run("G", SERIF, size, 0, 25)
+    g = run("G", SERIF, size, 18.5 - (lo + hi) / 2, 25)[0]
+    return (f'<path d="M4 7 24 5 29 9H9Z" fill="#c4ae7a"/><path d="M4 7 9 9V29L4 25Z" fill="#c4ae7a"/>'
+            f'<path d="M9 9H28V28H9Z" fill="#ffffff"/><path d="{g}" fill="{MIDNIGHT}" stroke="{MIDNIGHT}" stroke-width=".5"/>')
 
 
 # ---------------------------------------------------------------- lockups
-H = 80          # height of the symbol in lockup units
-GAP = 30        # symbol to wordmark
-PAD = 4         # breathing room so nothing is clipped; clear space is set where the logo is used
+# Lockups are 112 units high and shown at 56 px, or 48 px on phones. Widths are multiples of 14,
+# so both sizes are whole pixels. At 56 px the right edge of the block falls on a pixel boundary.
+H, K = 112, 10 / 9
+BLOCK_X = 104 - 105.25 * K       # outer right edge of the block at 104 units (52 px)
+BLOCK_Y = (H - 96 * K) / 2 - 14 * K
+NAME_X, NAME_SIZE = 130, 61
 
 
 def svg(w, h, body, label, bg=None):
@@ -127,78 +131,30 @@ def svg(w, h, body, label, bg=None):
             f'height="{h:.0f}" viewBox="0 0 {w:.0f} {h:.0f}"><title>{label}</title>{r}{body}</svg>\n')
 
 
-# The symbol in a lockup has a lighter, 6-unit line. Its measurements are chosen so that at 44 px high
-# (half size) the ring, the stem and the bars of the B and the rule all fall on whole pixels.
-LOCK = dict(STANDARD, sw=6, R=37, stem=39, top=29, bot=73, hx=47.5, hx2=49, bar_y=51)
-RULE_X, NAME_X = 105, 128       # the divider rule, and where the name starts
-# The lockup with the strapline is shown at 66 px high (three quarters size) on the website. Its
-# measurements are multiples of 4/3 so that at that size every straight edge falls on a whole pixel:
-# the ring and the B have a 4 px line, the rule is 2 px, and the lettering sits on whole-pixel baselines.
-U = 4 / 3
-LOCK_FULL = dict(STANDARD, sw=4 * U, R=36, stem=38, top=6 + 17 * U, bot=6 + 49 * U, r=8 * U,
-                 hx=6 + 30 * U, hx2=6 + 31 * U, bar_y=50, bar_to=6 + 50 * U)
-RULE_FULL = 104
-STRAP_CAPS = "FROM INFORMATION TO ASSURANCE"
-
-
-def fitted(text, weight, size, left, width, baseline):
-    """A run of text letter-spaced so that its ink is exactly `width` wide, starting at `left`."""
-    _, _, lo0, hi0 = run(text, weight, size, 0, baseline, 0.0)
-    _, _, lo1, hi1 = run(text, weight, size, 0, baseline, 0.1)
-    t = (width - (hi0 - lo0)) / (((hi1 - lo1) - (hi0 - lo0)) / 0.1)
-    _, _, lo, _ = run(text, weight, size, 0, baseline, t)
-    d, _, _, _ = run(text, weight, size, left - lo, baseline, t)
-    return d
-
-
-def lockup(kind, ink, b=None, bg=None, pad=PAD, mono=False):
-    """kind: 'primary' (symbol, rule, name), 'full' (with strapline), 'wordmark' (name only)."""
-    parts, x = [], 0.0
-    if b is None:
-        b = ink if mono else (BRASS if ink == WHITE else TEAL)
-    if kind != "wordmark":
-        full = kind == "full"
-        parts.append(f'<g transform="translate(-10 -10)">{symbol(LOCK_FULL if full else LOCK, ink, b)}</g>')
-        parts.append(f'<path d="M{RULE_FULL if full else RULE_X},4 V76" stroke="{b}" stroke-width="{2 * U if full else 2:.4f}" fill="none"/>')
-        x = NAME_X
+def lockup(kind, ink, bg=None, pad=0, mono=False):
+    """kind: 'primary' (block and name), 'full' (with hairline and strapline), 'wordmark' (name only)."""
+    c = one_colour(ink) if mono else (ON_DARK if ink == WHITE else ON_LIGHT)
+    base = 58 + SERIF.cap * NAME_SIZE / 2
+    if kind == "wordmark":
+        d, hi = set_at(NAME, SERIF, NAME_SIZE, 2, SERIF.cap * NAME_SIZE + 4, .01)
+        return svg(hi + 2, SERIF.cap * NAME_SIZE + 8, f'<path d="{d}" fill="{ink}"/>', NAME)
+    d, right = set_at(NAME, SERIF, NAME_SIZE, NAME_X, base, .01)
+    parts = [f'<g transform="translate({BLOCK_X:.3f} {BLOCK_Y:.3f}) scale({K:.5f})">{block(c)}</g>', f'<path d="{d}" fill="{ink}"/>']
     if kind == "full":
-        size = 50
-        base = 36 * U - PAD                             # baseline on a whole pixel at 66 px high
-        d, lo, hi = wordmark(size, 0, base)
-        d, lo, hi = wordmark(size, x - lo, base)
-        # strapline: capitals at full strength, letter-spaced to the width of the name; 16 units is
-        # 12 px at 66 px high (capitals about 8.5 px tall), the smallest size that stays crisp
-        sd = fitted(STRAP_CAPS, 500, 16, lo + 1, hi - lo - 2, 57 * U - PAD)
-        parts.append(f'<path d="{d}" fill="{ink}"/><path d="{sd}" fill="{ink}"/>')
-        height = H
-    else:
-        size = 52 if kind == "primary" else 58
-        base = H / 2 + face(500).cap * size / 2000      # name centred on the symbol
-        d, lo, hi = wordmark(size, 0, base)
-        d, lo, hi = wordmark(size, x - lo, base)
-        parts.append(f'<path d="{d}" fill="{ink}"/>')
-        height = H
-        if kind == "wordmark":
-            top = base - face(500).cap * size / 1000
-            parts = [f'<g transform="translate(0 {-top + 1:.2f})">{parts[0]}</g>']
-            height = face(500).cap * size / 1000 + 2
-    w, h = hi + 2 * pad, height + 2 * pad
-    if kind != "wordmark" and not bg:
-        # Width is a whole multiple of 22 against a height of 88, so the logo scales to whole
-        # pixels (253 x 44, 322 x 56). At 44 px high the symbol's lines are exactly 3 px.
-        w = math.ceil(w / 44) * 44 if kind == "full" else math.ceil(w / 22) * 22
-    label = NAME + (". " + STRAP if kind == "full" else "")
-    return svg(w, h, f'<g transform="translate({pad} {pad})">{"".join(parts)}</g>', label, bg)
+        rule = 2 * round((right + 26) / 2) + 1
+        size = 35
+        sd, right = set_at(STRAP, SANS, size, rule + 27, 58 + SANS.cap * size / 2)
+        parts.append(f'<path d="M{rule} 32V84" stroke="{ink}" stroke-opacity=".35" stroke-width="2" fill="none"/><path d="{sd}" fill="{ink}"/>')
+    w = -(-(right + 4) // 14) * 14
+    return svg(w + 2 * pad, H + 2 * pad, f'<g transform="translate({pad} {pad})">{"".join(parts)}</g>', NAME + (". " + STRAP + "." if kind == "full" else ""), bg)
 
 
-def tile(p, scale, ink=WHITE, b=None, bg=MIDNIGHT, rx=22, mono=False):
-    t = (100 - 100 * scale) / 2
-    if b is None:
-        b = ink if mono else (BRASS if ink == WHITE else TEAL)
+def tile(scale, c=ON_DARK, bg=MIDNIGHT, rx=0):
+    """The block alone on a 100-unit square, `scale` being the share of the height it fills."""
+    k = scale * 100 / 96
     r = f'<rect width="100" height="100" rx="{rx}" fill="{bg}"/>' if bg else ""
-    return (f'<svg role="img" aria-label="{NAME}" xmlns="http://www.w3.org/2000/svg" width="100" height="100" '
-            f'viewBox="0 0 100 100"><title>{NAME}</title>{r}<g transform="translate({t:g} {t:g}) scale({scale:g})">'
-            f'{symbol(p, ink, b)}</g></svg>\n')
+    return (f'<svg role="img" aria-label="{NAME}" xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><title>{NAME}</title>{r}'
+            f'<g transform="translate({50 - 60.5 * k:.3f} {50 - 62 * k:.3f}) scale({k:.5f})">{block(c)}</g></svg>\n')
 
 
 # ---------------------------------------------------------------- output
@@ -210,16 +166,27 @@ def write(rel, text):
     return path
 
 
+SHOTS = []
+
+
 def png(src_rel, dst_rel, width=None, height=None):
-    cmd = ["rsvg-convert"]
-    if width:
-        cmd += ["-w", str(width)]
-    if height:
-        cmd += ["-h", str(height)]
-    dst = os.path.join(ROOT, dst_rel)
-    os.makedirs(os.path.dirname(dst), exist_ok=True)
-    subprocess.run(cmd + ["-o", dst, os.path.join(ROOT, src_rel)], check=True)
-    return dst
+    """Queue a PNG render (transparent background); they are all drawn in one browser at the end."""
+    SHOTS.append((src_rel, dst_rel, width, height))
+
+
+def render():
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None)
+        pg = b.new_page()
+        for src, dst, width, height in SHOTS:
+            text = open(os.path.join(ROOT, src), encoding="utf-8").read()
+            w0, h0 = (float(v) for v in text.split('viewBox="0 0 ')[1].split('"')[0].split())
+            w, h = width or round(height * w0 / h0), height or round(width * h0 / w0)
+            pg.set_viewport_size({"width": w, "height": h})
+            pg.set_content(f"<style>*{{margin:0}}svg{{display:block;width:{w}px;height:{h}px}}</style>{text}")
+            os.makedirs(os.path.dirname(os.path.join(ROOT, dst)), exist_ok=True)
+            pg.screenshot(path=os.path.join(ROOT, dst), omit_background=True)
+        b.close()
 
 
 def main():
@@ -228,24 +195,19 @@ def main():
     write("logo-header-white.svg", lockup("primary", WHITE))
     write("logo-lockup-light.svg", lockup("full", MIDNIGHT))
     write("logo-lockup-white.svg", lockup("full", WHITE))
-    write("logo-lockup-dark.svg", lockup("full", WHITE, bg=MIDNIGHT, pad=30))
-    write("logo-mark.svg", tile(STANDARD, 0.76))
-    write("logo-mark-white.svg", tile(STANDARD, 0.92, bg=None))
-    write("logo-mark-midnight.svg", tile(STANDARD, 0.92, ink=MIDNIGHT, bg=None))
+    write("logo-lockup-dark.svg", lockup("full", WHITE, bg=MIDNIGHT, pad=35))
+    write("logo-mark.svg", tile(.78, rx=18))
+    write("logo-mark-white.svg", tile(.96, bg=None))
+    write("logo-mark-midnight.svg", tile(.96, ON_LIGHT, bg=None))
 
     # browser and phone icons
     write("favicon.svg", f'<svg role="img" aria-label="{NAME}" xmlns="http://www.w3.org/2000/svg" width="32" height="32" '
-          f'viewBox="0 0 32 32"><title>{NAME}</title><rect width="32" height="32" rx="7" fill="{MIDNIGHT}"/>'
-          f'{favicon_symbol(WHITE, BRASS)}</svg>\n')
-    png("favicon.svg", "favicon-16.png", 16, 16)
-    png("favicon.svg", "favicon-32.png", 32, 32)
-    tmp = png("favicon.svg", "favicon-48.tmp.png", 48, 48)
-    ims = [Image.open(os.path.join(ROOT, f)).convert("RGBA") for f in ("favicon-16.png", "favicon-32.png")] + [Image.open(tmp).convert("RGBA")]
-    ims[2].save(os.path.join(ROOT, "favicon.ico"), format="ICO", sizes=[(16, 16), (32, 32), (48, 48)], append_images=ims[:2])
-    os.remove(tmp)
-    png("logo-mark.svg", "apple-touch-icon.png", 180, 180)
-    png("logo-mark.svg", "icon-192.png", 192, 192)
-    png("logo-mark.svg", "icon-512.png", 512, 512)
+          f'viewBox="0 0 32 32"><title>{NAME}</title><rect width="32" height="32" rx="6" fill="{MIDNIGHT}"/>{favicon()}</svg>\n')
+    write("icon-square.tmp.svg", tile(.74))      # phones round the corners themselves
+    for n in (16, 32, 48):
+        png("favicon.svg", f"favicon-{n}.png", n, n)
+    for f, n in (("apple-touch-icon.png", 180), ("icon-192.png", 192), ("icon-512.png", 512)):
+        png("icon-square.tmp.svg", f, n, n)
 
     # brand kit: name-only logo and ready-to-place PNGs for documents and slides
     write("brand/logo-wordmark-light.svg", lockup("wordmark", MIDNIGHT))
@@ -257,14 +219,21 @@ def main():
     png("logo-mark.svg", "brand/png/symbol-tile.png", 1024, 1024)
     png("logo-mark-midnight.svg", "brand/png/symbol-midnight.png", 1024, 1024)
     png("logo-mark-white.svg", "brand/png/symbol-white.png", 1024, 1024)
+    png("logo-header-white.svg", "tests/summary/logo-header-white.png", width=1600)
 
     # one-colour versions, for single-colour printing, engraving, embroidery and fax-quality copies
     for kind, name in (("primary", "logo-primary"), ("full", "logo-full")):
         write(f"brand/mono/{name}-midnight.svg", lockup(kind, MIDNIGHT, mono=True))
         write(f"brand/mono/{name}-white.svg", lockup(kind, WHITE, mono=True))
         write(f"brand/mono/{name}-black.svg", lockup(kind, "#000000", mono=True))
-    write("brand/mono/symbol-midnight.svg", tile(STANDARD, 0.92, ink=MIDNIGHT, bg=None, mono=True))
-    write("brand/mono/symbol-white.svg", tile(STANDARD, 0.92, bg=None, mono=True))
+    write("brand/mono/symbol-midnight.svg", tile(.96, one_colour(MIDNIGHT), bg=None))
+    write("brand/mono/symbol-white.svg", tile(.96, one_colour(WHITE), bg=None))
+
+    render()
+    os.remove(os.path.join(ROOT, "icon-square.tmp.svg"))
+    ims = [Image.open(os.path.join(ROOT, f"favicon-{n}.png")).convert("RGBA") for n in (16, 32, 48)]
+    ims[2].save(os.path.join(ROOT, "favicon.ico"), format="ICO", sizes=[(16, 16), (32, 32), (48, 48)], append_images=ims[:2])
+    os.remove(os.path.join(ROOT, "favicon-48.png"))
     print("logo files rebuilt")
 
 

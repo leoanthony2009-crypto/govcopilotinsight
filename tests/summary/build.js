@@ -3,7 +3,7 @@ const fs = require('fs');
 const d = require('docx');
 const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, ImageRun, WidthType, ShadingType, BorderStyle, AlignmentType, HeadingLevel, Footer, PageNumber, VerticalAlign, LevelFormat, TableLayoutType } = d;
 
-const MID = '102D3B', TEAL = '1B6368', BRASS = 'C4AE7A', IVORY = 'F4F5F2', LINE = 'C9D1D3', HINT = '4F5F66', FONT = 'Arial';
+const MID = '2B4058', TEAL = '2F4F75', BRASS = 'C4AE7A', IVORY = 'F4F6F9', LINE = 'C9D2DD', HINT = '4B5B6E', FONT = 'Arial';
 const W = 9638; // A4 text width with 2 cm margins
 const none = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
 const line = { style: BorderStyle.SINGLE, size: 6, color: LINE };
@@ -29,11 +29,11 @@ const gap = (a = 160) => new Paragraph({ spacing: { before: 0, after: a, line: 6
 const num = (ref) => (t) => new Paragraph({ numbering: { reference: ref, level: 0 }, spacing: { before: 0, after: 80, line: 276 }, children: [run(t)] });
 
 // ---- banner: the site header as a full-width midnight band
-const logo = fs.readFileSync(__dirname + '/logo-lockup-white.png');
+const logo = fs.readFileSync(__dirname + '/logo-header-white.png');
 const banner = new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [W], layout: TableLayoutType.FIXED,
   rows: [new TableRow({ children: [new TableCell({ width: { size: W, type: WidthType.DXA }, margins: { top: 200, bottom: 200, left: 240, right: 240 }, shading: { type: ShadingType.CLEAR, fill: MID, color: 'auto' },
     borders: { top: none, left: none, right: none, bottom: { style: BorderStyle.SINGLE, size: 24, color: BRASS } },
-    children: [new Paragraph({ spacing: { before: 0, after: 0 }, children: [new ImageRun({ type: 'png', data: logo, transformation: { width: 253, height: 46 }, altText: { title: 'GovernorBrief', description: 'GovernorBrief. From Information to Assurance.', name: 'GovernorBrief logo' } })] })] })] })] });
+    children: [new Paragraph({ spacing: { before: 0, after: 0 }, children: [new ImageRun({ type: 'png', data: logo, transformation: { width: 234, height: 48 }, altText: { title: 'GovernorBrief', description: 'GovernorBrief', name: 'GovernorBrief logo' } })] })] })] })] });
 
 const details = new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [2100, 2719, 2100, 2719], layout: TableLayoutType.FIXED, rows: [
   new TableRow({ children: [labelCell('School or trust', 2100), emptyCell(2719), labelCell('Meeting date', 2100), emptyCell(2719)] }),

@@ -5,7 +5,7 @@ function buildDocx(m,an,on){
   const D=window.docx; if(!D) throw new Error('The Word library did not load. Reload the page and try again.');
   const special=m.phase.isSpecial||!an.hasBandings;
   const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,ShadingType,AlignmentType,BorderStyle,HeadingLevel,Header,Footer,PageNumber,LevelFormat,PageBreak,VerticalAlign}=D;
-  const NAVY='0B5D5A',TEAL='1E7A3C',AMBER='8A5500',GREY='E4F0EF',LINE='CFD3DB',MUTED='444444',FONT='Arial';
+  const NAVY='2F4F75',TEAL='1E7A3C',AMBER='8A5500',GREY='E6EDF5',LINE='CFD3DB',MUTED='444444',FONT='Arial';
   const PAGE_W=11906,MARGIN=794,CW=PAGE_W-2*MARGIN;
   const run=(t,o={})=>new TextRun({text:t,font:FONT,size:o.size||24,bold:o.bold,color:o.color,italics:o.italics});
   const para=(ch,o={})=>new Paragraph({children:Array.isArray(ch)?ch:[run(ch,o)],spacing:{before:o.before??0,after:o.after??80,line:o.line??276},alignment:o.align,keepNext:o.keepNext});
@@ -16,7 +16,7 @@ function buildDocx(m,an,on){
   const R=AlignmentType.RIGHT;
   const hrow=(labels,ws,al=[])=>new TableRow({tableHeader:true,cantSplit:true,children:labels.map((l,i)=>tcell(l,ws[i],{bold:true,color:NAVY,fill:GREY,size:20,align:al[i]}))});
   const jt=j=>j?`${j.arrow} ${j.word}`:''; const jc=j=>!j?MUTED:j.dir>0?TEAL:j.dir<0?'8F4208':'555555';
-  const h2=(t,note)=>new Paragraph({heading:HeadingLevel.HEADING_1,children:[run(t,{size:28,bold:true,color:'FFFFFF'}),...(note?[run('   '+note,{size:20,color:'E4F0EF'})]:[])],shading:{type:ShadingType.CLEAR,fill:NAVY,color:'auto'},spacing:{before:240,after:140},keepNext:true});
+  const h2=(t,note)=>new Paragraph({heading:HeadingLevel.HEADING_1,children:[run(t,{size:28,bold:true,color:'FFFFFF'}),...(note?[run('   '+note,{size:20,color:'E6EDF5'})]:[])],shading:{type:ShadingType.CLEAR,fill:NAVY,color:'auto'},spacing:{before:240,after:140},keepNext:true});
   const h3=(t,c=NAVY)=>new Paragraph({heading:HeadingLevel.HEADING_2,children:[run(t,{size:26,bold:true,color:c})],spacing:{before:160,after:80},keepNext:true});
   const note=t=>para([run(t,{size:20,color:MUTED})],{after:120,line:270});
   const bullets=(items,ref)=>items.map(t=>new Paragraph({children:[run(t,{size:24})],numbering:{reference:ref,level:0},spacing:{after:80,line:300}}));
