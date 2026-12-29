@@ -1,7 +1,7 @@
 /* GovernorBrief shared styles (BLOOM family type: Source Serif 4 and Source Sans 3; GovernorBrief slate blue and brass): landing page, briefs, workshop, contact and policy pages.
    The IDSR tool page (idsr.html) carries its own copy of the header and footer rules so it works as one file. */
 :root{
-  --midnight:#2B4058; --teal:#41658F; --teal-deep:#2F4F75; --brass:#C4AE7A; --ivory:#F4F6F9;
+  --midnight:#163047; --teal:#41658F; --teal-deep:#2F4F75; --brass:#C4AE7A; --ivory:#F4F6F9;
   --bg:#F4F6F9; --panel:#ffffff; --fg:#2B4058; --muted:#4B5B6E; --line:#D3DAE3;
   --link:#2F4F75; --soft:#E6EDF5; --control:#5E6F84;
   --font:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
@@ -28,7 +28,7 @@ p{margin:0 0 14px}
 .about ul{margin:0 0 16px;padding-left:1.2em}.about li{margin-bottom:6px}.about p{margin:0 0 14px}
 
 /* header */
-.topbar{background:#2B4058;border-bottom:3px solid #C4AE7A}
+.topbar{background:#163047;border-bottom:3px solid #C4AE7A}
 .tb-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;flex-wrap:wrap;gap:0 20px;min-height:64px;padding:0 max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}
 .tb-logo{display:block;flex:none;padding:4px 0}.tb-logo:focus-visible{outline-offset:-3px;box-shadow:none}.tb-logo img{display:block;width:525px;height:56px}
 @media screen and (max-width:1200px){.tb-logo img{width:273px}}
@@ -170,7 +170,7 @@ form.enq{display:grid;gap:18px;max-width:40em}
 /* very narrow screens with enlarged text: long words break rather than push the page sideways */
 @media screen and (max-width:400px){main,main *{overflow-wrap:anywhere;min-width:0}}
 /* footer */
-.sitefoot{background:#2B4058;color:#fff;padding:48px 0 28px;border-top:3px solid #C4AE7A;font-size:18px}
+.sitefoot{background:#163047;color:#fff;padding:48px 0 28px;border-top:3px solid #C4AE7A;font-size:18px}
 .sitefoot .wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:minmax(290px,1.4fr) minmax(0,1fr) minmax(0,1.4fr);gap:28px 40px;align-items:start}
 @media screen and (max-width:1080px){.sitefoot .wrap{grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr))}.sitefoot .f-eco{grid-column:1/-1}}
 @media screen and (max-width:560px){.sitefoot .wrap{gap:28px 20px}}
@@ -195,7 +195,7 @@ form.enq{display:grid;gap:18px;max-width:40em}
 .sitefoot .small{font-size:16px;color:#D5DCE5}
 .sitefoot .be-mini .be-t>span{opacity:1;color:#D5DCE5}
 .sitefoot .be-mini li>*{align-items:start}.sitefoot .be-mini .be-t{min-width:0;overflow-wrap:break-word}.sitefoot .be-mini .be-here{display:block}
-@media (forced-colors:active){.tb-logo img,.sitefoot img{forced-color-adjust:none;background:#2B4058}.tb-nav a[aria-current="page"]{text-decoration:underline}}
+@media (forced-colors:active){.tb-logo img,.sitefoot img{forced-color-adjust:none;background:#163047}.tb-nav a[aria-current="page"]{text-decoration:underline}}
 @media screen and (min-width:561px) and (max-width:1080px){.sitefoot .be-mini ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12.5em),1fr));gap:0 24px}}
 
 /* dark mode: white on teal is too faint for text, so filled controls turn light with dark text. Kept after the base rules so it wins. */
