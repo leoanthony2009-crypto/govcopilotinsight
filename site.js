@@ -14,14 +14,15 @@
   }); }
   var pr=document.getElementById('printBrief'); if(pr) pr.addEventListener('click',function(){ window.print(); });
 
-  // Terms page: a button that opens or closes every section, and every section opens for printing.
+  // Sections that open on a tap (terms and workshop pages). Every section opens for printing, and a link to something inside a closed section opens it.
+  // The terms page also has a button that opens or closes every section.
   var acc=document.querySelectorAll('details.acc'), tools=document.getElementById('accTools'), all=document.getElementById('accAll');
-  if(acc.length&&tools&&all){ tools.hidden=false;
-    var setAll=function(o){ for(var i=0;i<acc.length;i++) acc[i].open=o; all.textContent=o?'Close all sections':'Open all sections'; all.setAttribute('aria-expanded',o?'true':'false'); };
-    all.addEventListener('click',function(){ setAll(all.getAttribute('aria-expanded')!=='true'); });
+  if(acc.length){
+    var setAll=function(o){ for(var i=0;i<acc.length;i++) acc[i].open=o; if(all){ all.textContent=o?'Close all sections':'Open all sections'; all.setAttribute('aria-expanded',o?'true':'false'); } };
+    if(tools&&all){ tools.hidden=false; all.addEventListener('click',function(){ setAll(all.getAttribute('aria-expanded')!=='true'); }); }
     window.addEventListener('beforeprint',function(){ setAll(true); });
-    // A link to a part of the page that sits inside a closed section opens that section.
-    if(location.hash){ try{ var tg=document.querySelector(location.hash), d=tg&&tg.closest('details.acc'); if(d) d.open=true; }catch(e){} }
+    var openFor=function(){ if(!location.hash) return; try{ var tg=document.querySelector(location.hash), d=tg&&tg.closest('details.acc'); if(d&&!d.open){ d.open=true; tg.scrollIntoView(); } }catch(e){} };
+    openFor(); window.addEventListener('hashchange',openFor);
   }
 
   // Forms: checks the answers in the browser, then lets the form go to the site's host (Netlify Forms).
