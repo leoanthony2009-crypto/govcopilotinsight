@@ -5,7 +5,7 @@ function buildDocx(m,an,on){
   const D=window.docx; if(!D) throw new Error('The Word library did not load. Reload the page and try again.');
   const special=m.phase.isSpecial||!an.hasBandings;
   const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,ShadingType,AlignmentType,BorderStyle,HeadingLevel,Header,Footer,PageNumber,LevelFormat,PageBreak,VerticalAlign}=D;
-  const NAVY='2F4F75',TEAL='1E7A3C',AMBER='8A5500',GREY='E6EDF5',LINE='CFD3DB',MUTED='444444',FONT='Arial';
+  const NAVY='163047',TEAL='1E7A3C',AMBER='8A5500',GREY='E6EDF5',LINE='CFD3DB',MUTED='444444',FONT='Arial';
   const PAGE_W=11906,MARGIN=794,CW=PAGE_W-2*MARGIN;
   const run=(t,o={})=>new TextRun({text:t,font:FONT,size:o.size||24,bold:o.bold,color:o.color,italics:o.italics});
   const para=(ch,o={})=>new Paragraph({children:Array.isArray(ch)?ch:[run(ch,o)],spacing:{before:o.before??0,after:o.after??80,line:o.line??276},alignment:o.align,keepNext:o.keepNext});

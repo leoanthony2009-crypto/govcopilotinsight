@@ -4,10 +4,10 @@
 <style>
 /* App chrome: control rail + document stage. Documents use a fixed paper palette (navy / teal / amber / grey) that prints the same in both themes. */
 :root{
-  --bg:#F4F6F9; --panel:#ffffff; --fg:#2B4058; --muted:#4B5B6E; --line:#D3DAE3;
-  --accent:#2F4F75; --btn:#41658F; --accent-ink:#ffffff; --accent-soft:#E6EDF5; --accent-hover:#263F5E; --err:#9c2b00; --warn:#7a4a00;
+  --bg:#F4F6F9; --panel:#ffffff; --fg:#163047; --muted:#4B5B6E; --line:#D3DAE3;
+  --accent:#163047; --btn:#163047; --accent-ink:#ffffff; --accent-soft:#E6EDF5; --accent-hover:#263F5E; --err:#9c2b00; --warn:#7a4a00;
   --control:#5E6F84;
-  --teal:#41658F; --navy:#2B4058; --soft:#E6EDF5; --brass:#C4AE7A;
+  --teal:#163047; --navy:#163047; --soft:#E6EDF5; --brass:#C4AE7A;
   --font:Arial,"Liberation Sans",Helvetica,sans-serif;
   --ui:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --head:"Source Serif 4",Georgia,"Times New Roman",serif;
@@ -73,7 +73,7 @@ h2.step::before{content:counter(step);flex:none;display:inline-flex;align-items:
 .row{display:flex;gap:8px;flex-wrap:wrap}
 button{font:inherit;font-family:var(--ui);font-weight:700;padding:10px 16px;min-height:48px;border-radius:8px;border:2px solid var(--control);background:var(--panel);color:var(--fg);cursor:pointer}
 button:hover{border-color:var(--accent)}
-button:focus-visible,summary:focus-visible,.tscroll:focus-visible,.drop:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #C4AE7A;outline-offset:2px;box-shadow:0 0 0 5px #2B4058}
+button:focus-visible,summary:focus-visible,.tscroll:focus-visible,.drop:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #C4AE7A;outline-offset:2px;box-shadow:0 0 0 5px #163047}
 .topbar a:focus-visible{outline:3px solid #C4AE7A;outline-offset:2px}
 button.primary,a.btn.primary{background:var(--btn);color:var(--accent-ink);border-color:var(--btn)}
 button.primary:hover:not([disabled]),a.btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
@@ -164,25 +164,25 @@ details.help ol{margin:6px 0 0;padding-left:18px}
 @media print{.toopts{display:none!important}}
 .toopts.inpanel{display:none!important}
 .stage:has(#notice:not([hidden]) button) .toopts{display:none!important}
-.placeholder{background:#fff;color:#1f2f42;width:210mm;max-width:100%;min-height:200mm;padding:30mm 20mm;border-top:8px solid #41658F;box-shadow:0 1px 2px rgba(15,31,46,.08),0 12px 40px rgba(15,31,46,.14);display:flex;flex-direction:column;gap:22px;align-items:center;justify-content:center;text-align:center;font-family:var(--head);font-weight:500;font-size:14pt;line-height:1.4}
+.placeholder{background:#fff;color:#1f2f42;width:210mm;max-width:100%;min-height:200mm;padding:30mm 20mm;border-top:8px solid #163047;box-shadow:0 1px 2px rgba(15,31,46,.08),0 12px 40px rgba(15,31,46,.14);display:flex;flex-direction:column;gap:22px;align-items:center;justify-content:center;text-align:center;font-family:var(--head);font-weight:500;font-size:14pt;line-height:1.4}
 .placeholder::before{content:"";width:84px;height:84px;border-radius:16px;background:#163047 url(/logo-mark-white.svg) center/64px no-repeat}
 
 /* ---------- Document (paper) styles shared by Version A and B ---------- */
 .doc{background:#fff;color:#1a1a1a;font-family:var(--font);box-shadow:0 1px 2px rgba(0,0,0,.12),0 12px 40px rgba(20,30,50,.18);position:relative;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.doc[contenteditable="true"]{outline:2px dashed #2F4F75;outline-offset:4px}
-.doc h1{color:#2F4F75;margin:0;line-height:1.15}
+.doc[contenteditable="true"]{outline:2px dashed #163047;outline-offset:4px}
+.doc h1{color:#163047;margin:0;line-height:1.15}
 .doc .sub{color:#444;margin:3pt 0 0;line-height:1.3}
-.doc .conf{font-weight:700;color:#2F4F75;letter-spacing:.05em;text-transform:uppercase;text-align:right;max-width:40%;text-wrap:balance}
-.doc .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12pt;border-bottom:2.5pt solid #2B4058;padding-bottom:5pt}
+.doc .conf{font-weight:700;color:#163047;letter-spacing:.05em;text-transform:uppercase;text-align:right;max-width:40%;text-wrap:balance}
+.doc .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12pt;border-bottom:2.5pt solid #163047;padding-bottom:5pt}
 .doc .head>div:first-child{min-width:0}
-.doc h2{color:#fff;background:#2B4058;margin:0 0 6pt;padding:3.5pt 8pt;line-height:1.2;break-after:avoid}
+.doc h2{color:#fff;background:#163047;margin:0 0 6pt;padding:3.5pt 8pt;line-height:1.2;break-after:avoid}
 .doc h2 small{font-weight:400;opacity:.9;margin-left:8pt}
-.doc h3{color:#2F4F75;margin:0 0 4pt}
+.doc h3{color:#163047;margin:0 0 4pt}
 .doc .sec{margin-bottom:var(--gap)}
 .doc .keep{break-inside:avoid}
 .doc table{width:100%;border-collapse:collapse}
 .doc tr{break-inside:avoid}
-.doc th{background:#e6edf5;color:#2F4F75;text-align:left;font-weight:700;padding:3.5pt 5pt;border-bottom:1pt solid #9aa3b5;vertical-align:bottom}
+.doc th{background:#e6edf5;color:#163047;text-align:left;font-weight:700;padding:3.5pt 5pt;border-bottom:1pt solid #9aa3b5;vertical-align:bottom}
 .doc td{padding:var(--cell) 5pt;border-bottom:.6pt solid #cfd3db;vertical-align:top}
 .doc tr:nth-child(even) td{background:#f5f6f8}
 .doc th.rh{background:transparent;color:inherit;font-weight:400;font-size:inherit;padding:var(--cell) 5pt;border-bottom:.6pt solid #cfd3db;vertical-align:top}
@@ -191,11 +191,11 @@ details.help ol{margin:6px 0 0;padding-left:18px}
 .doc td.n,.doc th.n{text-align:right;white-space:nowrap}
 .doc td.c,.doc th.c{text-align:center;white-space:nowrap}
 .doc td.b,.doc th.b{white-space:nowrap}
-.doc tr.grp td{background:#e6edf5;color:#2F4F75;font-weight:700;padding-top:4pt}
-.doc caption{text-align:left;font-weight:700;color:#2F4F75;padding:0 0 3pt}
+.doc tr.grp td{background:#e6edf5;color:#163047;font-weight:700;padding-top:4pt}
+.doc caption{text-align:left;font-weight:700;color:#163047;padding:0 0 3pt}
 .doc .ctx{display:grid;grid-template-columns:repeat(8,1fr);gap:5pt}
-.doc .ctx div{border:1pt solid #cfd3db;border-top:3pt solid #2F4F75;padding:4pt 6pt;background:#fff}
-.doc .ctx b{display:block;color:#2F4F75;line-height:1.1}
+.doc .ctx div{border:1pt solid #cfd3db;border-top:3pt solid #163047;padding:4pt 6pt;background:#fff}
+.doc .ctx b{display:block;color:#163047;line-height:1.1}
 .doc .ctx span{display:block;color:#333;margin-top:2pt}
 .doc .ctx i{display:block;font-style:normal;color:#444;margin-top:1pt}
 .doc .up{color:#1e7a3c}.doc .down{color:#8f4208}.doc .flat{color:#555}
@@ -204,12 +204,12 @@ details.help ol{margin:6px 0 0;padding-left:18px}
 .doc .box.str h3{color:#1e7a3c}.doc .box.con h3{color:#8a5500}
 .doc ul{margin:0;padding-left:0;list-style:none}
 .doc li{padding-left:13pt;position:relative;margin-bottom:var(--li);line-height:1.32;break-inside:avoid}
-.doc li::before{content:"";position:absolute;left:0;top:.42em;width:6pt;height:6pt;border-radius:50%;background:#2F4F75}
+.doc li::before{content:"";position:absolute;left:0;top:.42em;width:6pt;height:6pt;border-radius:50%;background:#163047}
 .doc .str li::before{background:#1e7a3c;border-radius:0}
 .doc .con li::before{background:none;border-radius:0;width:0;height:0;top:.3em;border-left:4pt solid transparent;border-right:4pt solid transparent;border-bottom:7pt solid #b8730a}
-.doc .q li::before{content:"Q";background:none;color:#2F4F75;font-weight:700;top:0;width:auto;height:auto}
+.doc .q li::before{content:"Q";background:none;color:#163047;font-weight:700;top:0;width:auto;height:auto}
 .doc .q li{padding-left:15pt}
-.doc .tag{display:inline-block;font-weight:700;color:#2F4F75;background:#e6edf5;border:.5pt solid #bccde0;padding:0 4pt;border-radius:2pt;margin-right:4pt;white-space:nowrap;letter-spacing:.02em;text-transform:uppercase;vertical-align:1pt}
+.doc .tag{display:inline-block;font-weight:700;color:#163047;background:#e6edf5;border:.5pt solid #bccde0;padding:0 4pt;border-radius:2pt;margin-right:4pt;white-space:nowrap;letter-spacing:.02em;text-transform:uppercase;vertical-align:1pt}
 .doc .note{color:#444;margin:4pt 0 0;line-height:1.3}
 .doc .foot{border-top:1pt solid #9aa3b5;padding-top:4pt;color:#444;line-height:1.3}
 .doc .foot p{margin:0 0 2pt}
@@ -251,7 +251,7 @@ details.help ol{margin:6px 0 0;padding-left:18px}
 }
 @media screen and (max-width:960px){
   .doc .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;background:linear-gradient(to right,#fff 30%,rgba(255,255,255,0)) left/24px 100% no-repeat local,linear-gradient(to left,#fff 30%,rgba(255,255,255,0)) right/24px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.18),transparent) left/10px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.18),transparent) right/10px 100% no-repeat scroll}
-  .doc .tscroll:focus-visible{outline:2px solid #2F4F75;outline-offset:2px}
+  .doc .tscroll:focus-visible{outline:2px solid #163047;outline-offset:2px}
   .doc .tscroll>table{min-width:100%;table-layout:auto!important}
   .doc .tscroll tr:nth-child(even) td{background:rgba(11,93,90,.05)}
   .doc .tscroll td,.doc .tscroll th{background-clip:padding-box}

@@ -3,7 +3,7 @@ const fs = require('fs');
 const d = require('docx');
 const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, ImageRun, WidthType, ShadingType, BorderStyle, AlignmentType, HeadingLevel, Footer, PageNumber, VerticalAlign, LevelFormat, TableLayoutType } = d;
 
-const MID = '2B4058', TEAL = '2F4F75', BRASS = 'C4AE7A', IVORY = 'F4F6F9', LINE = 'C9D2DD', HINT = '4B5B6E', FONT = 'Arial';
+const MID = '163047', TEAL = '163047', BRASS = 'C4AE7A', IVORY = 'F4F6F9', LINE = 'C9D2DD', HINT = '4B5B6E', FONT = 'Arial';
 const W = 9638; // A4 text width with 2 cm margins
 const none = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
 const line = { style: BorderStyle.SINGLE, size: 6, color: LINE };
