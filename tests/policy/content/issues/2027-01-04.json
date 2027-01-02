@@ -1,0 +1,366 @@
+{
+ "date": "2027-01-04",
+ "status": "draft",
+ "approvedBy": "",
+ "approvedOn": "",
+ "window": {
+  "from": "2026-12-01",
+  "to": "2027-01-02"
+ },
+ "windowNote": "The opening issue looks back to 1 December so that nothing from the end of term is missed. Later issues cover one week.",
+ "headlineTitle": "Mainstream schools: your inclusion strategy should already be on your website",
+ "headline": "Mainstream schools that receive the Inclusive Mainstream Fund had to publish an inclusion strategy statement by 31 December 2026, as a condition of the grant. Check that yours is live before anything else. Ofsted has also announced changes to school inspection, but most have no start date for state-funded schools, and the published toolkit had not changed when we checked.",
+ "glance": {
+  "requirements": [
+   "Inclusion strategy statement, a condition of grant, due 31 December 2026",
+   "New school food standards, in force from 1 September 2027"
+  ],
+  "guidance": [
+   "Ofsted will rewrite the achievement wording in its toolkit by January 2027",
+   "School food guidance updated on 14 December 2026"
+  ],
+  "proposals": [
+   "New national curriculum: respond by 7 February 2027"
+  ],
+  "decisions": [
+   "Is our inclusion strategy statement published, accurate and seen by governors?"
+  ]
+ },
+ "items": [
+  {
+   "topic": "Inclusion strategy statement",
+   "status": "condition",
+   "level": "National",
+   "published": "2026-06-25",
+   "effective": "2026-12-31",
+   "effectiveText": "Due by 31 December 2026",
+   "summary": "Mainstream schools for pupils aged 5 to 16 that receive the Inclusive Mainstream Fund must publish a statement for 2026 to 2027 on their own website. DfE's December update also names 16 to 19 academies. Each academy in a trust needs its own. This is a condition of the grant, not a law: if it is not met, the Secretary of State may recover some or all of the funding. DfE says it will review a sample, and the statements will be available to Ofsted inspectors.",
+   "affected": "Mainstream maintained schools, academies, free schools and city technology colleges, plus 16 to 19 academies. Special schools, pupil referral units and nurseries are not named",
+   "leaders": [
+    "If your school receives the fund, open your website and confirm the statement is there and covers 2026 to 2027.",
+    "Check it names the barriers in your cohort, the activities, the budgeted costs and the intended outcomes.",
+    "If it is missing, publish it now and record the date."
+   ],
+   "governors": [
+    "Which barriers to learning does the statement name, and what evidence shows they are the right ones?",
+    "How will we know by summer whether the spending has worked?"
+   ],
+   "sources": [
+    {
+     "title": "Inclusive mainstream fund: conditions of grant 2026 to 2027",
+     "publisher": "DfE",
+     "url": "https://www.gov.uk/government/publications/inclusive-mainstream-fund-2026-to-2027/inclusive-mainstream-fund-for-schools-conditions-of-grant-2026-to-2027"
+    },
+    {
+     "title": "Developing an inclusion strategy",
+     "publisher": "DfE",
+     "url": "https://www.gov.uk/government/publications/inclusive-mainstream-fund-support-for-school-leaders/developing-an-inclusion-strategy-using-the-inclusive-mainstream-fund"
+    },
+    {
+     "title": "DfE Update for academies, 16 December 2026",
+     "publisher": "DfE",
+     "url": "https://www.gov.uk/government/publications/dfe-update-16-december-2026/dfe-update-academies-16-december-2026"
+    }
+   ],
+   "evidence": [
+    "All individual schools are required to publish an inclusion strategy statement",
+    "must do so by 31 December 2026"
+   ]
+  },
+  {
+   "topic": "Ofsted changes to school inspection",
+   "status": "announced",
+   "level": "National",
+   "published": "2026-12-08",
+   "effective": null,
+   "effectiveText": "Achievement wording by January 2027. Most other changes have no start date for state-funded schools",
+   "summary": "In a letter to the Secretary of State, Ofsted said it will replace “broadly in line with the national average” with wording that matches the inspection data summary report (IDSR), including similar schools. It plans no routine school inspections in the last week of the autumn term, the last week of the school year or, where relevant, SATs week. It also plans voluntary monitoring for some schools with “needs attention” grades, and to replace “secure fit” with “secure judgement”. Attendance comparisons with similar schools follow from summer 2027.",
+   "affected": "State-funded schools inspected by Ofsted",
+   "leaders": [
+    "Keep using the toolkit and operating guide in force since September 2026 until Ofsted publishes a new version.",
+    "Do not tell staff that the protected weeks have begun. Ofsted has published no start date for state-funded schools.",
+    "Look at how your IDSR describes achievement against similar schools."
+   ],
+   "governors": [
+    "Do we understand how our results compare with similar schools, and what that comparison cannot tell us?",
+    "Who will tell us when the new toolkit wording is published?"
+   ],
+   "sources": [
+    {
+     "title": "Letter from Sir Martyn Oliver to the Secretary of State, 8 December 2026",
+     "publisher": "Ofsted",
+     "url": "https://assets.publishing.service.gov.uk/media/6b17fbb4d5f90bc2c6ae252c/M_Oliver_to_L_Powell_MP__SoS_.pdf"
+    },
+    {
+     "title": "School inspection toolkit, operating guide and information",
+     "publisher": "Ofsted",
+     "url": "https://www.gov.uk/government/publications/school-inspection-toolkit-operating-guide-and-information"
+    }
+   ],
+   "evidence": [
+    "by January 2027"
+   ]
+  },
+  {
+   "topic": "New national curriculum",
+   "status": "proposal",
+   "level": "National",
+   "published": "2026-11-30",
+   "effective": "2028-09-01",
+   "effectiveText": "Proposed for first teaching from September 2028",
+   "summary": "DfE is asking for views on programmes of study for all subjects, the first group of GCSE subjects, Progress 8 and a draft religious education curriculum. The consultation closes at 11:59pm on 7 February 2027. The final curriculum is planned for summer 2027.",
+   "affected": "Schools in England. Academies should check how any final duty applies to them",
+   "leaders": [
+    "Choose which subjects your school will respond on, and who will write each response.",
+    "Do not buy new schemes or rewrite plans yet. This is still a proposal."
+   ],
+   "governors": [
+    "What will we say in our response, and who signs it off?",
+    "What might this cost in staff time and resources between 2027 and 2028?"
+   ],
+   "sources": [
+    {
+     "title": "Education for all: a national curriculum with ambition for every child",
+     "publisher": "DfE",
+     "url": "https://www.gov.uk/government/consultations/education-for-all-a-national-curriculum-with-ambition-for-every-child"
+    }
+   ],
+   "evidence": [
+    "11:59pm on 7 February 2027"
+   ]
+  },
+  {
+   "topic": "New school food standards",
+   "status": "requirement",
+   "level": "National",
+   "published": "2026-12-14",
+   "effective": "2027-09-01",
+   "effectiveText": "In force from 1 September 2027. Some secondary requirements from September 2028",
+   "summary": "DfE updated its guidance on 14 December. The new standards include a separate set for breakfast and food served before the school day. The 2014 standards still apply until 1 September 2027. Governors and trustees remain responsible for meeting the standards. A named food lead and published menus are advice, not law.",
+   "affected": "Maintained schools, academies, free schools, pupil referral units and non-maintained special schools",
+   "leaders": [
+    "Ask your caterer for a written plan to meet the new standards by September.",
+    "Check contract renewal dates before the summer term."
+   ],
+   "governors": [
+    "How will we be assured that the food served meets the standards, including at breakfast club?",
+    "Does our catering contract need to change, and at what cost?"
+   ],
+   "sources": [
+    {
+     "title": "School food in England",
+     "publisher": "DfE",
+     "url": "https://www.gov.uk/government/publications/standards-for-school-food-in-england/school-food-in-england"
+    }
+   ],
+   "evidence": [
+    "Updated school food standards will come into force on 1 September 2027."
+   ]
+  }
+ ],
+ "local": [
+  {
+   "name": "Birmingham City Council",
+   "kind": "Council notices",
+   "state": "unread",
+   "text": "We could not open the council's Schools Noticeboard posts for this issue. This does not mean there were no notices. Please check the page yourself.",
+   "url": "https://www.birmingham.gov.uk/schoolnoticeboard",
+   "linkText": "Open the Schools Noticeboard"
+  },
+  {
+   "name": "Birmingham Diocesan Education Service",
+   "kind": "Diocesan expectations for Catholic schools",
+   "state": "partial",
+   "text": "Circular 58:26 (17 December) lists school admission policies for 2028/2029, curriculum changes, trade union notification guidance, flood resilience and winter shutdown advice. Circular 57:26 (10 December) lists safeguarding arrangements for clergy in schools, Catholic school inspection and preparing for Martyn's Law. We read the titles only, so open each circular for details and deadlines.",
+   "url": "https://www.birminghamdiocese.org.uk/des-circulars",
+   "linkText": "Open the BDES circulars"
+  }
+ ],
+ "desk": {
+  "decide": [
+   "Confirm that your inclusion strategy statement is published, or publish it now.",
+   "Name who will write the school's national curriculum response."
+  ],
+  "plan": [
+   "Put the spring census on 21 January in the calendar and agree who checks the data.",
+   "Every admission authority must determine its 2028 arrangements by 28 February and publish them by 15 March. That includes academy trusts and the governing bodies of voluntary aided and foundation schools.",
+   "Ask your caterer how they will meet the September food standards."
+  ],
+  "watch": [
+   "The new Ofsted achievement wording, promised by January 2027.",
+   "The early years funding block for 2027 to 2028, due in January.",
+   "Martyn's Law. The regulator expects the Act to come into force in spring 2027. The exact date is not confirmed."
+  ]
+ },
+ "radar": [
+  {
+   "date": "2027-01-21",
+   "label": "Spring school census day",
+   "kind": "requirement",
+   "who": "All schools"
+  },
+  {
+   "date": "2027-01-31",
+   "label": "Last day for any 2028 admissions consultation",
+   "kind": "requirement",
+   "who": "Admission authorities changing their arrangements. It must run for at least 6 weeks, so it cannot start now"
+  },
+  {
+   "date": "2027-02-07",
+   "label": "National curriculum consultation closes",
+   "kind": "proposal",
+   "who": "Any school"
+  },
+  {
+   "date": "2027-02-10",
+   "label": "Spring census return due",
+   "kind": "requirement",
+   "who": "All schools. Maintained schools and pupil referral units: check your council's own date"
+  },
+  {
+   "date": "2027-02-28",
+   "label": "Determine admission arrangements for 2028",
+   "kind": "requirement",
+   "who": "All admission authorities"
+  },
+  {
+   "date": "2027-03-15",
+   "label": "Publish admission arrangements for 2028",
+   "kind": "requirement",
+   "who": "All admission authorities"
+  },
+  {
+   "date": "2027-09-01",
+   "label": "New school food standards in force",
+   "kind": "requirement",
+   "who": "State-funded schools"
+  }
+ ],
+ "risks": [
+  "Acting on announced Ofsted changes before they take effect.",
+  "Treating the draft curriculum as final and spending on it too early.",
+  "Missing a council or diocesan deadline because it does not appear in national sources."
+ ],
+ "actions": [
+  "A01",
+  "A02",
+  "A03",
+  "A04",
+  "A05",
+  "A06"
+ ],
+ "assurance": [
+  {
+   "source": "DfE: inclusive mainstream fund, conditions of grant",
+   "published": "2026-06-25",
+   "checked": "2027-01-01",
+   "result": "read",
+   "url": "https://www.gov.uk/government/publications/inclusive-mainstream-fund-2026-to-2027/inclusive-mainstream-fund-for-schools-conditions-of-grant-2026-to-2027"
+  },
+  {
+   "source": "DfE Update for academies, 16 December",
+   "published": "2026-12-16",
+   "checked": "2026-12-30",
+   "result": "read",
+   "url": "https://www.gov.uk/government/publications/dfe-update-16-december-2026/dfe-update-academies-16-december-2026"
+  },
+  {
+   "source": "Ofsted letter to the Secretary of State",
+   "published": "2026-12-08",
+   "checked": "2027-01-01",
+   "result": "read",
+   "url": "https://assets.publishing.service.gov.uk/media/6b17fbb4d5f90bc2c6ae252c/M_Oliver_to_L_Powell_MP__SoS_.pdf"
+  },
+  {
+   "source": "Ofsted school inspection toolkit page",
+   "published": "2026-08-28",
+   "checked": "2027-01-01",
+   "result": "read",
+   "url": "https://www.gov.uk/government/publications/school-inspection-toolkit-operating-guide-and-information"
+  },
+  {
+   "source": "DfE national curriculum consultation",
+   "published": "2026-11-30",
+   "checked": "2027-01-01",
+   "result": "read",
+   "url": "https://www.gov.uk/government/consultations/education-for-all-a-national-curriculum-with-ambition-for-every-child"
+  },
+  {
+   "source": "DfE school food guidance",
+   "published": "2026-12-14",
+   "checked": "2026-12-16",
+   "result": "read",
+   "url": "https://www.gov.uk/government/publications/standards-for-school-food-in-england/school-food-in-england"
+  },
+  {
+   "source": "DfE school census dates",
+   "published": "2026-10-13",
+   "checked": "2026-12-15",
+   "result": "read",
+   "url": "https://www.gov.uk/guidance/complete-the-school-census/census-dates"
+  },
+  {
+   "source": "DfE academies planning calendar",
+   "published": "2026-09-09",
+   "checked": "2026-12-31",
+   "result": "read",
+   "url": "https://www.gov.uk/government/publications/academies-planning-calendar/academies-planning-calendar-2025-to-2026"
+  },
+  {
+   "source": "School Admissions Code 2021",
+   "published": "2021-09-01",
+   "checked": "2026-12-31",
+   "result": "read",
+   "url": "https://assets.publishing.service.gov.uk/media/60ebfeb08fa8f50c76838685/School_admissions_code_2021.pdf"
+  },
+  {
+   "source": "Security Industry Authority: Martyn's Law",
+   "published": "2026-12-16",
+   "checked": "2027-01-01",
+   "result": "read",
+   "url": "https://www.gov.uk/guidance/understanding-martyns-law-and-the-sias-role-as-regulator"
+  },
+  {
+   "source": "Ofsted: latest news and publications",
+   "published": "2026-12-23",
+   "checked": "2027-01-01",
+   "result": "read",
+   "url": "https://www.gov.uk/government/organisations/ofsted"
+  },
+  {
+   "source": "Ofsted education inspection blog",
+   "published": "2026-12-17",
+   "checked": "2027-01-02",
+   "result": "read",
+   "url": "https://educationinspection.blog.gov.uk/"
+  },
+  {
+   "source": "DfE: Keeping children safe in education",
+   "published": "2026-11-17",
+   "checked": "2027-01-01",
+   "result": "read",
+   "url": "https://www.gov.uk/government/publications/keeping-children-safe-in-education--2"
+  },
+  {
+   "source": "DfE open consultations",
+   "published": null,
+   "checked": "2027-01-02",
+   "result": "read",
+   "url": "https://consult.education.gov.uk/"
+  },
+  {
+   "source": "BDES circulars 57:26 and 58:26",
+   "published": "2026-12-17",
+   "checked": "2027-01-02",
+   "result": "partial",
+   "url": "https://www.birminghamdiocese.org.uk/des-circulars"
+  },
+  {
+   "source": "Birmingham Schools Noticeboard",
+   "published": null,
+   "checked": "2027-01-02",
+   "result": "unread",
+   "url": "https://www.birmingham.gov.uk/schoolnoticeboard"
+  }
+ ]
+}

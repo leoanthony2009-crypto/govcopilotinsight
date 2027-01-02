@@ -1,0 +1,62 @@
+[
+ {
+  "id": "A01",
+  "priority": "P1",
+  "action": "Confirm the inclusion strategy statement is on the school website",
+  "owner": "Headteacher",
+  "deadline": "2026-12-31",
+  "status": "Open",
+  "note": "For mainstream schools that receive the Inclusive Mainstream Fund. The deadline has passed. If it is missing, publish it now.",
+  "raised": "2027-01-04"
+ },
+ {
+  "id": "A02",
+  "priority": "P1",
+  "action": "Check data and staffing for spring census day",
+  "owner": "SLT",
+  "deadline": "2027-01-21",
+  "status": "Open",
+  "note": "Return due 10 February for all schools. Maintained schools: check the council's own date.",
+  "raised": "2027-01-04"
+ },
+ {
+  "id": "A03",
+  "priority": "P2",
+  "action": "Agree the school's response to the national curriculum consultation",
+  "owner": "SLT and governors",
+  "deadline": "2027-02-07",
+  "status": "Open",
+  "note": "Closes at 11:59pm. This is a proposal, so a response is optional.",
+  "raised": "2027-01-04"
+ },
+ {
+  "id": "A04",
+  "priority": "P2",
+  "action": "Determine admission arrangements for September 2028",
+  "owner": "Admission authority",
+  "deadline": "2027-02-28",
+  "status": "Open",
+  "note": "Applies to every admission authority, including voluntary aided governing bodies. Publish by 15 March.",
+  "raised": "2027-01-04"
+ },
+ {
+  "id": "A05",
+  "priority": "P3",
+  "action": "Get a written plan from the caterer for the new food standards",
+  "owner": "School business lead",
+  "deadline": "2027-03-26",
+  "status": "Open",
+  "note": "Our suggested date. The standards apply from 1 September 2027.",
+  "raised": "2027-01-04"
+ },
+ {
+  "id": "A06",
+  "priority": "P3",
+  "action": "Tell governors when Ofsted publishes the new achievement wording",
+  "owner": "Clerk or trust lead",
+  "deadline": null,
+  "status": "Monitor",
+  "note": "Promised by January 2027. Not seen when we checked.",
+  "raised": "2027-01-04"
+ }
+]
