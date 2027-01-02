@@ -4,6 +4,7 @@ import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'
 const root = path.dirname(fileURLToPath(import.meta.url)), repo = path.join(root, '..', '..');
 const t = fs.mkdtempSync(path.join(os.tmpdir(), 'gbp-'));
 const src = JSON.parse(fs.readFileSync(path.join(root, 'content/issues/2027-01-04.json'))), reg = JSON.parse(fs.readFileSync(path.join(root, 'content/register.json')));
+Object.assign(src, { status: 'draft', approvedBy: '', approvedOn: '' }); // the tests start from a draft, whatever the real issue's state
 const J = x => JSON.parse(JSON.stringify(x)); let n = 0, fail = 0;
 const run = (name, issues, r, pub, want) => {
   const d = path.join(t, String(n++)); fs.mkdirSync(path.join(d, 'c/issues'), { recursive: true });

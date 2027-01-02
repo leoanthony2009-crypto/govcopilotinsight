@@ -1,8 +1,8 @@
 {
  "date": "2027-01-04",
- "status": "draft",
- "approvedBy": "",
- "approvedOn": "",
+ "status": "approved",
+ "approvedBy": "the editor",
+ "approvedOn": "2027-01-02",
  "window": {
   "from": "2026-12-01",
   "to": "2027-01-02"
