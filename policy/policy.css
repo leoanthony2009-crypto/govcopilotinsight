@@ -108,6 +108,13 @@ h2[tabindex="-1"]:focus{outline:0}h2[id]{scroll-margin-top:16px}
   .ppath{margin:0 0 8pt}.ppath ol{gap:0 2pt}.ppath li a{min-height:0;padding:3pt 9pt 3pt 12pt;font-size:8pt;gap:3pt;white-space:nowrap;background:#e6e6e6;color:#000;clip-path:polygon(0 0,calc(100% - 7pt) 0,100% 50%,calc(100% - 7pt) 100%,0 100%,7pt 50%);-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .ppath li:first-child a{padding-left:8pt;background:#163047;color:#fff;clip-path:polygon(0 0,calc(100% - 7pt) 0,100% 50%,calc(100% - 7pt) 100%,0 100%)}.ppath b{font-size:10pt}
   .pn{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#163047}.pflow{margin:5pt 0 0;font-size:8pt}.pflow::before{height:8pt;background:#8F7A45}.pflow::after{width:6pt;height:6pt;margin-top:-5pt;border-color:#8F7A45}
+  /* Blue backgrounds in print, as on the web page. */
+  .pbanner{border-radius:6pt 6pt 0 0;margin:0;border-bottom:0}
+  .band.small{background:#163047;color:#fff;padding:2pt 14pt 9pt;margin:0 0 9pt;border-bottom:2.4pt solid #C4AE7A;border-radius:0 0 6pt 6pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}.band.small .wrap{border-top:.7pt solid #4A6178;padding-top:8pt}.band h1{color:#fff;margin:0}
+  .blk h2{background:#DCE7F2;border-top:0;border-left:3pt solid #163047;border-radius:0 4pt 4pt 0;padding:3pt 8pt!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pbrief,.pglance,.pqs>div,.pdesk>div,.pbars,.callout{background:#EEF3F9;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pbrief{border-top-color:#C4AE7A}.pbrief h2{background:none;border-left:0;padding:0!important}
+  .pglance .dec,.pdesk .dec{background:#DCE7F2;box-shadow:inset 0 2pt 0 #C4AE7A}.pbars .bt{background:#fff}.ppath li a{background:#DCE7F2}
+  .ptable tbody tr:nth-child(even) td{background:#F4F7FB;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   section.blk{break-inside:auto}.pglance,.pdesk,.pbars,.grid2{break-inside:avoid}h2,h3{break-after:avoid}
   .blk h2{margin:10pt 0 4pt;padding-top:4pt}.blk .intro{margin:0 0 4pt}
 }
