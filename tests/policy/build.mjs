@@ -105,17 +105,25 @@ const issueUrl = s => `/policy/${s.date}`;
 const pdfUrl = s => `/policy/${pdfName(s)}`;
 
 /* ---------- parts ---------- */
+const logo = fs.readFileSync(path.join(root, 'logo-header-white.svg'), 'utf8').replace(/<title>[^<]*<\/title>/, '').replace(' role="img" aria-label="GovernorBrief"', ' role="img" aria-label="GovernorBrief" class="plogo"');
+
 const draftNote = s => s.status === 'draft' ? `<div class="callout warn pdraft" role="note"><p><b>Draft.</b> This issue has not been approved and should not be shared yet.</p></div>` : '';
 const glance = s => `<div class="pglance">${[['New confirmed requirements', 'requirements', ''], ['Important guidance changes', 'guidance', ''], ['Open consultations and proposals', 'proposals', ''], ['Urgent leader decisions', 'decisions', 'dec']].map(([t, k, c]) => `<section class="${c}"><h3>${t}</h3>${s.glance[k].length ? ul(s.glance[k]) : '<p>None this week.</p>'}</section>`).join('')}</div>`;
 const actionTable = (rows, asAt) => `<div class="ptable"><table><thead><tr>${th('Priority', 'Action', 'Owner', 'Deadline', 'Status', 'Notes')}</tr></thead><tbody>${
   [...rows].sort((a, b) => rank(a) < rank(b) ? -1 : 1).map(a => { const late = a.deadline && a.deadline < asAt && a.status !== 'Closed';
     return `<tr><td data-l="Priority"><span class="ppri ${a.priority}">${a.priority}</span></td><td data-l="Action"><b>${e(a.action)}</b></td><td data-l="Owner">${e(a.owner)}</td><td data-l="Deadline">${a.deadline ? uk(a.deadline) : 'No date set'}${late ? ' <span class="plate">Past deadline</span>' : ''}</td><td data-l="Status">${e(a.status)}</td><td data-l="Notes">${e(a.note)}</td></tr>`; }).join('')}</tbody></table></div>`;
-const item = i => `<article class="pitem">
+const item = i => `<article class="pitem" id="${slug(i)}">
 <div class="pihead"><h3>${e(i.topic)}</h3><p><span class="ptag ${i.status}">${STATUS[i.status]}</span></p></div>
 <p>${e(i.summary)}</p>
-<dl class="pfacts"><div><dt>Published</dt><dd>${uk(i.published)}</dd></div><div><dt>Effective from</dt><dd>${e(i.effectiveText)}</dd></div><div><dt>Who is affected</dt><dd>${e(i.affected)}</dd></div></dl>
 <div class="pdo"><h4>What leaders should do now</h4>${ul(i.leaders)}</div>
 ${i.evidence?.length ? `<p class="psrc">The source says: ${i.evidence.map(q => `“${e(q)}”`).join(' and ')}</p>` : ''}<p class="psrc">Source: ${i.sources.map(x => `<a href="${e(x.url)}">${e(x.publisher)}, ${e(x.title)}</a>`).join('; ')}</p></article>`;
+const slug = i => 'item-' + i.topic.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+const changedTable = s => `<div class="ptable pchanged"><table><thead><tr>${th('What', 'Status', 'Takes effect', 'Who it applies to', 'Published')}</tr></thead><tbody>${s.items.map(i => `<tr><td data-l="What"><a href="#${slug(i)}"><b>${e(i.topic)}</b></a></td><td data-l="Status"><span class="ptag ${i.status}">${STATUS[i.status]}</span></td><td data-l="Takes effect">${e(i.effectiveText)}</td><td data-l="Applies to">${e(i.affected)}</td><td data-l="Published">${uk(i.published)}</td></tr>`).join('')}</tbody></table></div>`;
+// Dates ahead as a chart: one bar per date in the next 12 weeks, as long as the time left.
+const bars = s => { const near = s.radar.filter(r => days(s.date, r.date) >= 0 && days(s.date, r.date) <= 84); if (near.length < 2) return '';
+  const max = Math.max(...near.map(r => days(s.date, r.date)), 1);
+  return `<figure class="pbars"><figcaption>Time left from Monday ${uk(s.date)}</figcaption><ol>${near.map(r => { const n = days(s.date, r.date);
+    return `<li><span class="bl"><b>${ukShort(r.date)}</b> ${e(r.label)}</span><span class="bt"><i class="${r.kind}" style="width:${Math.max(3, n / max * 100).toFixed(1)}%"></i></span><span class="bn">${n} day${n === 1 ? '' : 's'}</span></li>`; }).join('')}</ol><p class="pkey" aria-hidden="true"><i class="requirement"></i>Required <i class="proposal"></i>Consultation or proposal</p></figure>`; };
 const radar = s => `<div class="ptable"><table><thead><tr>${th('Date', 'What happens', 'Who', 'Status')}</tr></thead><tbody>${s.radar.map(r => `<tr><td data-l="Date"><b>${uk(r.date)}</b></td><td data-l="What">${e(r.label)}</td><td data-l="Who">${e(r.who)}</td><td data-l="Status">${tag(r.kind)}</td></tr>`).join('')}</tbody></table></div>`;
 const local = s => `<div class="grid2">${s.local.map(l => `<section class="item"><h3>${e(l.name)}</h3><p class="psrc">${e(l.kind)}. <b>${RESULT[l.state]}</b></p><p>${e(l.text)}</p><p><a href="${e(l.url)}">${e(l.linkText)}</a></p></section>`).join('')}</div>`;
 const archiveList = list => `<ol class="brieflist parch">${list.map(s => `<li><span class="num">${ukShort(s.date)}</span><a class="ttl" href="${issueUrl(s)}">${e(s.headlineTitle)}</a><span class="when">Monday ${uk(s.date)}${s.status === 'draft' ? ', draft' : ''}</span>${s === latest ? '<span class="pill live">This week</span>' : ''}</li>`).join('')}</ol>`;
@@ -184,13 +192,13 @@ const minutes = s => Math.max(2, Math.round([s.headline, ...s.items.flatMap(i =>
 const shareLinks = s => { const u = SITE + issueUrl(s), t = `GovernorBrief weekly policy briefing, ${uk(s.date)}`;
   return `<div class="pshare noprint" aria-label="Save or share this briefing"><a class="btn primary" href="${pdfUrl(s)}">Two-page PDF</a><button class="btn" type="button" data-print hidden>Print this page</button><a class="btn" href="mailto:?subject=${encodeURIComponent(t)}&amp;body=${encodeURIComponent(`${s.headlineTitle}\n\n${u}\n\nTwo-page PDF: ${SITE}${pdfUrl(s)}`)}">Email it</a><button class="btn" type="button" data-copy="${u}" hidden>Copy the link</button><span class="pcopied" role="status"></span></div>`; };
 const issue = s => `
+<div class="pbanner printonly">${logo}<p class="t">Weekly policy briefing</p><p class="d"><b>Monday ${uk(s.date)}</b><br>Covers ${uk(s.window.from)} to ${uk(s.window.to)}<br>governorbrief.co.uk${issueUrl(s)}</p></div>
 <section class="band small"><div class="wrap">
   <p class="eyebrow">WEEKLY POLICY BRIEFING</p>
   <h1>${e(s.headlineTitle)}</h1>
   <p class="lead pmeta">Monday ${uk(s.date)}. Covers ${uk(s.window.from)} to ${uk(s.window.to)}. One minute for the summary, about ${minutes(s)} for the whole briefing.</p>
 </div></section>
 <section class="blk pfirst" aria-labelledby="brief"><div class="wrap">${draftNote(s)}
-  <p class="printonly phead"><b>GovernorBrief</b> weekly policy briefing, Monday ${uk(s.date)}. governorbrief.co.uk${issueUrl(s)}</p>
   <div class="ptop"><div>
     <p class="pstand">${e(s.headline)}</p>
     ${shareLinks(s)}
@@ -208,6 +216,8 @@ const issue = s => `
 <section class="blk" aria-labelledby="changed"><div class="wrap">
   <h2 id="changed" tabindex="-1">What changed</h2>
   <p class="intro">Check the linked source before you act. Dates and duties can change after an issue is written.</p>
+  ${changedTable(s)}
+  <h3 class="pdetail">The detail</h3>
   ${s.items.map(item).join('')}
 </div></section>
 <section class="blk tint" aria-labelledby="desk"><div class="wrap">
@@ -219,6 +229,7 @@ const issue = s => `
 </div></section>
 <section class="blk" aria-labelledby="radar"><div class="wrap">
   <h2 id="radar" tabindex="-1">Dates ahead</h2>
+  ${bars(s)}
   ${radar(s)}
   <h3>Leadership risks</h3>${ul(s.risks)}
 </div></section>
@@ -258,7 +269,6 @@ const shell = (title, desc, addr, body, draft) => {
 
 /* ---------- two-page PDF summary (turned into a PDF by tests/policy/pdf.cjs) ---------- */
 const F = n => 'file://' + path.join(root, 'fonts', n);
-const logo = fs.readFileSync(path.join(root, 'logo-header-white.svg'), 'utf8').replace(/<title>[^<]*<\/title>/, '');
 const summary = s => `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>GovernorBrief weekly policy briefing, ${uk(s.date)}</title><style>
 @font-face{font-family:Serif4;src:url(${F('source-serif-4-600.woff2')});font-weight:600}@font-face{font-family:Sans3;src:url(${F('source-sans-3-400.woff2')})}@font-face{font-family:Sans3;src:url(${F('source-sans-3-600.woff2')});font-weight:600}
 *{box-sizing:border-box}body{margin:0;font:9.4pt/1.4 Sans3,Arial,sans-serif;color:#22313D}

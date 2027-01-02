@@ -51,14 +51,27 @@ h2[tabindex="-1"]:focus{outline:0}h2[id]{scroll-margin-top:16px}
 .psources{margin-top:20px}.psources summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:.5em}.psources summary::before{content:"+";display:inline-block;width:1em;font-weight:700}.psources[open] summary::before{content:"\2212"}.psources summary::-webkit-details-marker{display:none}
 .psources summary:focus-visible{outline:3px solid var(--brass);outline-offset:2px;box-shadow:0 0 0 5px var(--midnight)}.psources .ptable{margin-top:12px}
 .pend{margin:24px 0 20px;max-width:52em}
-.printonly.phead{display:none}
+.pbanner{display:none}
+.pdetail{margin:36px 0 16px!important}.pchanged a{text-underline-offset:3px}
+.pbars{margin:0 0 28px;padding:22px 26px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.pbars figcaption{font:600 22px/1.3 var(--head);margin-bottom:14px}
+.pbars ol{list-style:none;margin:0;padding:0}.pbars li{display:grid;grid-template-columns:minmax(0,22em) minmax(80px,1fr) 4.6em;gap:6px 18px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.pbars .bl{font-size:17px}.pbars .bt{height:10px;border-radius:5px;background:var(--soft)}.pbars .bt i{display:block;height:100%;border-radius:5px;background:var(--midnight)}
+.pbars .bt i.proposal,.pbars .bt i.announced,.pbars .bt i.guidance{background:var(--panel);box-shadow:inset 0 0 0 2px var(--control)}
+.pbars .bn{text-align:right;font-weight:600;font-size:17px;white-space:nowrap}
+.pkey{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;margin:12px 0 0;font-size:15px;color:var(--muted)}.pkey i{display:inline-block;width:22px;height:10px;border-radius:5px;background:var(--midnight);margin-right:-12px}.pkey i.proposal{background:var(--panel);box-shadow:inset 0 0 0 2px var(--control)}
+@media (prefers-color-scheme:dark){.pbars .bt i,.pkey i{background:var(--link)}}
+@media screen and (max-width:700px){.pbars{padding:18px 16px}.pbars li{grid-template-columns:minmax(0,1fr) 4.6em}.pbars .bl{grid-column:1 / -1}}
 /* Print: a clean board paper. The header, footer, buttons and jump links are left out. */
 @media print{
   @page{size:A4;margin:14mm 14mm 16mm}
   body{font-size:10pt;line-height:1.4}.wrap{max-width:none;padding:0}.blk,.blk.tint{padding:0;background:#fff}
   .pdraft{border:1pt solid #000;margin-bottom:8pt}
-  .band.small{border-bottom:2pt solid #163047;padding:0 0 6pt;margin-bottom:8pt}.band .eyebrow{display:none}.band h1{font-size:19pt;max-width:none;margin:0 0 4pt}.band .lead.pmeta{font-size:9.5pt}
-  .printonly.phead{display:block;margin:0 0 6pt;font-size:9pt;color:#333}
+  .band.small{border-bottom:0;padding:0 0 4pt;margin-bottom:6pt}.band .eyebrow{display:none}.band h1{font-size:19pt;max-width:none;margin:0 0 4pt}.band .lead.pmeta{font-size:9.5pt}
+  .pbanner{display:flex;align-items:center;gap:14pt;background:#163047;color:#DCE6ED;border-bottom:2.4pt solid #C4AE7A;border-radius:6pt;padding:10pt 14pt;margin:0 0 10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pbanner .plogo{width:132pt;height:27pt;flex:none}.pbanner p{margin:0}.pbanner .t{font:600 14.5pt/1.15 var(--head);color:#fff}.pbanner .d{margin-left:auto;text-align:right;font-size:8.5pt;line-height:1.35;color:#DCE6ED}.pbanner .d b{color:#fff}
+  .pdetail{margin:10pt 0 2pt!important}
+  .pbars{padding:6pt 10pt;margin:0 0 8pt;border:.6pt solid #999;border-radius:0;break-inside:avoid}.pbars figcaption{font-size:11pt;margin-bottom:4pt}.pbars li{grid-template-columns:20em 1fr 4.2em;padding:2.5pt 0;border-top:.6pt solid #ccc}.pbars .bl,.pbars .bn{font-size:9pt}.pbars .bt{height:6pt;background:#e6e6e6}
+  .pbars .bt,.pbars .bt i,.pkey i{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pkey{font-size:8.5pt;margin-top:4pt}
   .ptop{grid-template-columns:1.1fr 1fr;gap:14pt}.pstand{font-size:11pt;margin:0}.pbrief{padding:8pt 10pt;border-top:2pt solid #8F7A45;background:#f3f3f3;border-radius:0}.pbrief h2{font-size:12pt;margin-bottom:5pt}.pbrief li{font-size:9.5pt;margin-bottom:3pt}
   .blk h2{font-size:14pt;margin:14pt 0 5pt;padding-top:5pt;border-top:1.2pt solid #163047}.pfirst h2#glance{margin-top:12pt}.blk h3{font-size:11pt;margin:8pt 0 3pt}.blk .intro{margin:0 0 6pt;font-size:9.5pt;max-width:none}
   .pglance{grid-template-columns:repeat(4,1fr);border:.6pt solid #999;border-radius:0}.pglance section{padding:6pt 8pt;border-left:.6pt solid #999;border-top:0!important}.pglance section:first-child{border-left:0}.pglance h3{font-size:10pt;margin:0 0 3pt}.pglance ul,.pglance p,.pdesk ul{font-size:9.5pt}.pglance li,.pdesk li,.pqs li,.pitem li{margin-bottom:2pt}
