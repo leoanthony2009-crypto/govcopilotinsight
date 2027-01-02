@@ -117,6 +117,10 @@ const item = i => `<article class="pitem" id="${slug(i)}">
 <p>${e(i.summary)}</p>
 <div class="pdo"><h4>What leaders should do now</h4>${ul(i.leaders)}</div>
 ${i.evidence?.length ? `<p class="psrc">The source says: ${i.evidence.map(q => `“${e(q)}”`).join(' and ')}</p>` : ''}<p class="psrc">Source: ${i.sources.map(x => `<a href="${e(x.url)}">${e(x.publisher)}, ${e(x.title)}</a>`).join('; ')}</p></article>`;
+// The reading path: six numbered steps, drawn as arrows, each a link to its section.
+const PATH = [['brief', 'In one minute'], ['glance', 'At a glance'], ['governors', 'Questions'], ['changed', 'What changed'], ['desk', 'Decide and act'], ['radar', 'Dates ahead']];
+const pn = n => `<span class="pn">${n}</span>`;
+const readPath = () => `<nav class="ppath" aria-label="How to read this briefing"><ol>${PATH.map(([id, t], i) => `<li><a href="#${id}"><b>${i + 1}</b>${t}</a></li>`).join('')}</ol><p class="noprint">Then <a href="#local">Birmingham and Catholic education</a> and <a href="#sources">the sources</a>.</p></nav>`;
 const slug = i => 'item-' + i.topic.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
 const changedTable = s => `<div class="ptable pchanged"><table><thead><tr>${th('What', 'Status', 'Takes effect', 'Who it applies to', 'Published')}</tr></thead><tbody>${s.items.map(i => `<tr><td data-l="What"><a href="#${slug(i)}"><b>${e(i.topic)}</b></a></td><td data-l="Status"><span class="ptag ${i.status}">${STATUS[i.status]}</span></td><td data-l="Takes effect">${e(i.effectiveText)}</td><td data-l="Applies to">${e(i.affected)}</td><td data-l="Published">${uk(i.published)}</td></tr>`).join('')}</tbody></table></div>`;
 // Dates ahead as a chart: one bar per date in the next 12 weeks, as long as the time left.
@@ -199,36 +203,37 @@ const issue = s => `
   <p class="lead pmeta">Monday ${uk(s.date)}. Covers ${uk(s.window.from)} to ${uk(s.window.to)}. One minute for the summary, about ${minutes(s)} for the whole briefing.</p>
 </div></section>
 <section class="blk pfirst" aria-labelledby="brief"><div class="wrap">${draftNote(s)}
+  ${readPath()}
   <div class="ptop"><div>
     <p class="pstand">${e(s.headline)}</p>
     ${shareLinks(s)}
   </div>
-  <div class="pbrief"><h2 id="brief">In one minute</h2><ul>${s.inBrief.map(x => `<li><b>${e(x.topic)}.</b> ${e(x.text)}</li>`).join('')}</ul></div></div>
-  <nav class="pjump noprint" aria-label="In this briefing"><a href="#governors">Questions for governors</a><a href="#changed">What changed</a><a href="#desk">Decisions</a><a href="#actions">Actions</a><a href="#radar">Dates ahead</a><a href="#local">Birmingham and Catholic</a><a href="#sources">Sources</a></nav>
-  <h2 id="glance" tabindex="-1">At a glance</h2>
+  <div class="pbrief"><h2 id="brief" tabindex="-1">${pn(1)}In one minute</h2><ul>${s.inBrief.map(x => `<li><b>${e(x.topic)}.</b> ${e(x.text)}</li>`).join('')}</ul></div></div>
+  <p class="pflow" aria-hidden="true"><span>Then the week at a glance</span></p>
+  <h2 id="glance" tabindex="-1">${pn(2)}At a glance</h2>
   ${glance(s)}
 </div></section>
 <section class="blk tint" aria-labelledby="governors"><div class="wrap">
-  <h2 id="governors" tabindex="-1">Questions for governors and trustees</h2>
+  <h2 id="governors" tabindex="-1">${pn(3)}Questions for governors and trustees</h2>
   <p class="intro">Take these to your next meeting. Each one asks for evidence, not reassurance.</p>
   <div class="pqs">${s.items.map(i => `<div><h3>${e(i.topic)}</h3>${ul(i.governors)}</div>`).join('')}</div>
 </div></section>
 <section class="blk" aria-labelledby="changed"><div class="wrap">
-  <h2 id="changed" tabindex="-1">What changed</h2>
+  <h2 id="changed" tabindex="-1">${pn(4)}What changed</h2>
   <p class="intro">Check the linked source before you act. Dates and duties can change after an issue is written.</p>
   ${changedTable(s)}
   <h3 class="pdetail">The detail</h3>
   ${s.items.map(item).join('')}
 </div></section>
 <section class="blk tint" aria-labelledby="desk"><div class="wrap">
-  <h2 id="desk" tabindex="-1">Leadership decision desk</h2>
+  <h2 id="desk" tabindex="-1">${pn(5)}Leadership decision desk</h2>
   <div class="pdesk"><div class="dec"><h3>Decide now</h3>${ul(s.desk.decide)}</div><div><h3>Plan this term</h3>${ul(s.desk.plan)}</div><div><h3>Watch closely</h3>${ul(s.desk.watch)}</div></div>
   <h2 id="actions" tabindex="-1" class="pgap">Priority actions</h2>
   <p class="intro">A general list for any school. P1 is urgent, P2 is for this term, P3 is to monitor.</p>
   ${actionTable(rowsOf(s), s.date)}
 </div></section>
 <section class="blk" aria-labelledby="radar"><div class="wrap">
-  <h2 id="radar" tabindex="-1">Dates ahead</h2>
+  <h2 id="radar" tabindex="-1">${pn(6)}Dates ahead</h2>
   ${bars(s)}
   ${radar(s)}
   <h3>Leadership risks</h3>${ul(s.risks)}
