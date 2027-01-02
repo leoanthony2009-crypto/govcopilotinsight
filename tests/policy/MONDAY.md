@@ -2,7 +2,7 @@
 
 Code: GitHub repository leoanthony2009-crypto/govcopilotinsight (clone it fresh each run; `main` is the live site). Everything for the briefing is in tests/policy/: content/ (issues, register.json, sources.json), build.mjs, pdf.cjs, check.mjs, policy.css. Built pages go to /policy/ in the repository root.
 Every run produces a DRAFT on a branch. Only Wendell approves an issue. Never push to `main`, email anyone or post anywhere without Wendell's own words for that issue. Wendell sends the emails personally; nothing is ever sent for them.
-Private preview of the draft: https://claude.ai/artifact/PREVIEW (slug in Project Files school-intelligence/PREVIEW-GOVERNORBRIEF.txt).
+Private preview of the draft: https://claude.ai/artifact/KSmAh9UetEEaoSribi2gXA (slug 955d4f1f-9f4f-4dbb-825c-805cb330dc09; read its live version first, keep the title). Put the preview folder together with python3 tests/policy/preview.py /home/claude/gb-preview and send every file in it; remove last week's draft PDF from the preview.
 
 ## Steps
 1. Read the newest file in content/issues/ and content/register.json. The new issue date is today's Monday. The window starts the day after the window of the last APPROVED issue ended (or of the last issue, if none is approved yet) and ends today, so a week that was never approved is carried forward, not lost. If today's file already exists as a draft, update it. If it is approved, stop and say so.
@@ -28,7 +28,7 @@ Private preview of the draft: https://claude.ai/artifact/PREVIEW (slug in Projec
    - Keep inspection items to factual summary. No names of pupils, parents or school staff. Plain UK English, short sentences. Never predict an inspection outcome.
 7. Check every date and claim once more against its page. Then run, in this order: node tests/policy/build.mjs --preview, node tests/policy/pdf.cjs, node tests/policy/check.mjs. Fix what they refuse. Never loosen a check to get through. The draft pages and the two-page PDF land in tests/policy/out/policy/ (not committed).
 8. Commit the content on a branch named policy-YYYY-MM-DD and push the branch. Do not open a pull request unless Wendell asks.
-9. Update the private preview with the draft pages and PDF (see PREVIEW-GOVERNORBRIEF.txt for how the preview folder is put together), and copy the draft PDF to Project Files school-intelligence/pdf/.
+9. Update the private preview with the draft pages and PDF, and copy the draft PDF to Project Files school-intelligence/pdf/.
 10. Post in the thread, opening "Weekly run, Monday 8 AM": the headline, what changed, what could not be opened, the preview link, the draft PDF attached, and the covering email from tests/policy/out/email-DATE.txt ready to copy. Add a short check list for Wendell: one line per item with the claim, the source's own words and the link, and a line for each copy of a source that is more than 7 days old. Ask Wendell to approve or correct it.
 
 ## When Wendell approves an issue (their own words or card, for that issue)
