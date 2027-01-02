@@ -8,7 +8,7 @@ assets = ['site.css', 'bloom-tokens.css', 'bloom-ecosystem.css', 'menu.js', 'sit
 for a in assets: shutil.copy(R + '/' + a, O + '/' + a)
 for f in glob.glob(R + '/fonts/*.woff2'): shutil.copy(f, O + '/fonts/')
 c = open(O + '/site.css').read().replace('url(/fonts/', 'url(fonts/'); open(O + '/site.css', 'w').write(c)
-shutil.copy(S + '/policy.css', O + '/policy.css')
+shutil.copy(S + '/policy.css', O + '/policy.css'); shutil.copy(S + '/policy.js', O + '/policy.js')
 for f in glob.glob(S + '/*.pdf'): shutil.copy(f, O + '/')
 def fix(h):
     def r(m):
@@ -17,7 +17,7 @@ def fix(h):
             t = u[8:]
             if t == '': return f'{a}="index.html"'
             if t.startswith('#'): return f'{a}="index.html{t}"'
-            if t.endswith('.pdf') or t.endswith('.css'): return f'{a}="{t}"'
+            if t.endswith(('.pdf', '.css', '.js')): return f'{a}="{t}"'
             p = t.split('#'); return f'{a}="{p[0]}.html' + ('#' + p[1] if len(p) > 1 else '') + '"'
         n = u[1:].split('?')[0]
         if n in assets: return f'{a}="{n}"'
