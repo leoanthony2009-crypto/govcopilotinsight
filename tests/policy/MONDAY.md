@@ -36,3 +36,7 @@ Private preview of the draft: https://claude.ai/artifact/KSmAh9UetEEaoSribi2gXA 
 2. node tests/policy/build.mjs (writes /policy/index.html, /policy/DATE.html and the sitemap), node tests/policy/pdf.cjs (writes /policy/GovernorBrief-Policy-Briefing-DATE.pdf), node tests/policy/check.mjs, node --test tests/*.test.mjs, node tests/browser.cjs.
 3. Commit, merge to `main` and push. A push does not start a Netlify build: Wendell presses Trigger deploy, Deploy project. Then check https://governorbrief.co.uk/policy/ and the PDF address live.
 4. Give Wendell the approved PDF (no DRAFT in its name or footer) and the covering email. Wendell sends it to the leaders they have chosen, from their own account, one person at a time or with addresses hidden. Never use school, diocesan or headteacher-network contact lists.
+
+## Print version
+
+Printing the issue page must come to three A4 pages (banner, one-minute box, at a glance, governor questions, tables, dates chart). The detail of each change and the source table are left out of print by policy.css. After building, print the page to PDF and count the pages; if a busy week runs over, tighten the print rules, not the web page. Each issue also needs `inBrief` (2 to 5 points).

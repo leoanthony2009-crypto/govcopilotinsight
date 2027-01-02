@@ -244,6 +244,7 @@ const issue = s => `
   ${s.assurance.some(a => a.result !== 'read') ? `<div class="callout warn"><p><b>Not fully read this week:</b> ${s.assurance.filter(a => a.result !== 'read').map(a => `${e(a.source)} (${RESULT[a.result].toLowerCase()})`).join('; ')}.</p></div>` : ''}
   <details class="psources"><summary>Show all ${s.assurance.length} sources and the dates they were read</summary>
   <div class="ptable"><table><thead><tr>${th('Source', 'Published or updated', 'Checked', 'Result')}</tr></thead><tbody>${s.assurance.map(a => `<tr><td data-l="Source"><a href="${e(a.url)}">${e(a.source)}</a></td><td data-l="Published">${a.published ? uk(a.published) : 'Not known'}</td><td data-l="Checked">${uk(a.checked)}</td><td data-l="Result">${old(s, a) ? 'Read, older copy' : RESULT[a.result]}</td></tr>`).join('')}</tbody></table></div></details>
+  <p class="printonly pmore">This print shows the key items. The detail of each change and the full source list are at governorbrief.co.uk${issueUrl(s)}</p>
   <p class="psrc pend">Drafted with AI assistance.${s.status === 'approved' ? ` Checked against its sources and approved by ${e(s.approvedBy)} on ${uk(s.approvedOn)}.` : ' Not yet approved.'} General information, not legal advice. Not endorsed by Ofsted, the Department for Education, Birmingham City Council or the Archdiocese of Birmingham. <a href="/policy/#method">How each issue is checked</a>.</p>
   ${shareLinks(s)}
   <p class="btns noprint"><a class="more" href="/policy/">Every issue</a></p>
