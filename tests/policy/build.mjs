@@ -62,6 +62,7 @@ for (const s of issues) {
   if (s.status === 'approved' && (!s.approvedBy || !isDate(s.approvedOn))) bad(f, 'approved issue needs approvedBy and approvedOn');
   if (!isDate(s.window?.from) || !isDate(s.window?.to) || s.window.from > s.window.to || s.window.to > s.date) bad(f, 'bad reporting window');
   for (const k of ['headlineTitle', 'headline']) if (!s[k]) bad(f, `missing ${k}`);
+  if (!(s.inBrief?.length >= 2 && s.inBrief.length <= 5 && s.inBrief.every(x => x.topic && x.text && x.text.length <= 170))) bad(f, 'inBrief needs 2 to 5 points, each with a topic and a text of 170 characters or fewer');
   for (const k of ['requirements', 'guidance', 'proposals', 'decisions']) if (!Array.isArray(s.glance?.[k])) bad(f, `missing glance.${k}`);
   for (const k of ['decide', 'plan', 'watch']) if (!Array.isArray(s.desk?.[k])) bad(f, `missing desk.${k}`);
   for (const i of s.items) {
@@ -113,7 +114,7 @@ const item = i => `<article class="pitem">
 <div class="pihead"><h3>${e(i.topic)}</h3><p><span class="ptag ${i.status}">${STATUS[i.status]}</span></p></div>
 <p>${e(i.summary)}</p>
 <dl class="pfacts"><div><dt>Published</dt><dd>${uk(i.published)}</dd></div><div><dt>Effective from</dt><dd>${e(i.effectiveText)}</dd></div><div><dt>Who is affected</dt><dd>${e(i.affected)}</dd></div></dl>
-<div class="grid2"><div class="pgov"><h4>What governors should ask</h4>${ul(i.governors)}</div><div><h4>What leaders should do now</h4>${ul(i.leaders)}</div></div>
+<div class="pdo"><h4>What leaders should do now</h4>${ul(i.leaders)}</div>
 ${i.evidence?.length ? `<p class="psrc">The source says: ${i.evidence.map(q => `“${e(q)}”`).join(' and ')}</p>` : ''}<p class="psrc">Source: ${i.sources.map(x => `<a href="${e(x.url)}">${e(x.publisher)}, ${e(x.title)}</a>`).join('; ')}</p></article>`;
 const radar = s => `<div class="ptable"><table><thead><tr>${th('Date', 'What happens', 'Who', 'Status')}</tr></thead><tbody>${s.radar.map(r => `<tr><td data-l="Date"><b>${uk(r.date)}</b></td><td data-l="What">${e(r.label)}</td><td data-l="Who">${e(r.who)}</td><td data-l="Status">${tag(r.kind)}</td></tr>`).join('')}</tbody></table></div>`;
 const local = s => `<div class="grid2">${s.local.map(l => `<section class="item"><h3>${e(l.name)}</h3><p class="psrc">${e(l.kind)}. <b>${RESULT[l.state]}</b></p><p>${e(l.text)}</p><p><a href="${e(l.url)}">${e(l.linkText)}</a></p></section>`).join('')}</div>`;
@@ -164,7 +165,7 @@ const home = () => latest ? `
   <p class="eyebrow dark">MONDAY ${uk(latest.date).toUpperCase()}</p>
   <h2 id="wk">${e(latest.headlineTitle)}</h2>
   <p class="intro">${e(latest.headline)}</p>
-  ${glance(latest)}
+  <div class="pbrief wide"><h3>In one minute</h3><ul>${latest.inBrief.map(x => `<li><b>${e(x.topic)}.</b> ${e(x.text)}</li>`).join('')}</ul></div>
   <p class="btns" style="margin-top:28px"><a class="btn primary" href="${issueUrl(latest)}">Read the full briefing</a><a class="more" href="${issueUrl(latest)}#governors">Questions for governors</a></p>
 </div></section>
 <section class="blk tint" aria-labelledby="ar"><div class="wrap">
@@ -179,53 +180,62 @@ const home = () => latest ? `
 </div></section>
 <section class="blk"><div class="wrap"><div class="narrow"><h2>The first issue is being checked</h2><p>The first issue is dated Monday 4 January 2027. It will appear here once it has been read against its sources and approved.</p></div></div></section>${method}`;
 
+const minutes = s => Math.max(2, Math.round([s.headline, ...s.items.flatMap(i => [i.summary, i.affected, i.effectiveText, ...i.leaders, ...i.governors]), ...Object.values(s.desk).flat(), ...s.risks, ...s.local.map(l => l.text), ...rowsOf(s).flatMap(a => [a.action, a.note]), ...s.radar.flatMap(r => [r.label, r.who])].join(' ').split(/\s+/).length / 220));
+const shareLinks = s => { const u = SITE + issueUrl(s), t = `GovernorBrief weekly policy briefing, ${uk(s.date)}`;
+  return `<div class="pshare noprint" aria-label="Save or share this briefing"><a class="btn primary" href="${pdfUrl(s)}">Two-page PDF</a><button class="btn" type="button" data-print hidden>Print this page</button><a class="btn" href="mailto:?subject=${encodeURIComponent(t)}&amp;body=${encodeURIComponent(`${s.headlineTitle}\n\n${u}\n\nTwo-page PDF: ${SITE}${pdfUrl(s)}`)}">Email it</a><button class="btn" type="button" data-copy="${u}" hidden>Copy the link</button><span class="pcopied" role="status"></span></div>`; };
 const issue = s => `
 <section class="band small"><div class="wrap">
   <p class="eyebrow">WEEKLY POLICY BRIEFING</p>
   <h1>${e(s.headlineTitle)}</h1>
-  <p class="lead" style="font-size:19px;margin-bottom:0">Monday ${uk(s.date)}. Covers ${uk(s.window.from)} to ${uk(s.window.to)}.</p>
+  <p class="lead pmeta">Monday ${uk(s.date)}. Covers ${uk(s.window.from)} to ${uk(s.window.to)}. One minute for the summary, about ${minutes(s)} for the whole briefing.</p>
 </div></section>
-<section class="blk" aria-labelledby="g1"><div class="wrap">${draftNote(s)}
-  <p class="intro" style="font-size:22px">${e(s.headline)}</p>
-  ${s.windowNote ? `<p class="psrc">${e(s.windowNote)}</p>` : ''}
-  <nav class="pjump" aria-label="In this briefing"><a href="#glance">At a glance</a><a href="#changed">What changed</a><a href="#governors">Questions for governors</a><a href="#local">Birmingham and Catholic</a><a href="#desk">Decision desk</a><a href="#actions">Actions</a><a href="#radar">Dates ahead</a><a href="#sources">Sources</a></nav>
-  <p class="btns"><a class="btn primary" href="${pdfUrl(s)}">Download the two-page PDF</a></p>
-  <h2 id="glance" tabindex="-1" style="margin-top:40px"><span id="g1">At a glance</span></h2>
+<section class="blk pfirst" aria-labelledby="brief"><div class="wrap">${draftNote(s)}
+  <p class="printonly phead"><b>GovernorBrief</b> weekly policy briefing, Monday ${uk(s.date)}. governorbrief.co.uk${issueUrl(s)}</p>
+  <div class="ptop"><div>
+    <p class="pstand">${e(s.headline)}</p>
+    ${shareLinks(s)}
+  </div>
+  <div class="pbrief"><h2 id="brief">In one minute</h2><ul>${s.inBrief.map(x => `<li><b>${e(x.topic)}.</b> ${e(x.text)}</li>`).join('')}</ul></div></div>
+  <nav class="pjump noprint" aria-label="In this briefing"><a href="#governors">Questions for governors</a><a href="#changed">What changed</a><a href="#desk">Decisions</a><a href="#actions">Actions</a><a href="#radar">Dates ahead</a><a href="#local">Birmingham and Catholic</a><a href="#sources">Sources</a></nav>
+  <h2 id="glance" tabindex="-1">At a glance</h2>
   ${glance(s)}
 </div></section>
-<section class="blk tint" aria-labelledby="changed"><div class="wrap">
+<section class="blk tint" aria-labelledby="governors"><div class="wrap">
+  <h2 id="governors" tabindex="-1">Questions for governors and trustees</h2>
+  <p class="intro">Take these to your next meeting. Each one asks for evidence, not reassurance.</p>
+  <div class="pqs">${s.items.map(i => `<div><h3>${e(i.topic)}</h3>${ul(i.governors)}</div>`).join('')}</div>
+</div></section>
+<section class="blk" aria-labelledby="changed"><div class="wrap">
   <h2 id="changed" tabindex="-1">What changed</h2>
   <p class="intro">Check the linked source before you act. Dates and duties can change after an issue is written.</p>
   ${s.items.map(item).join('')}
 </div></section>
-<section class="blk" aria-labelledby="governors"><div class="wrap">
-  <h2 id="governors" tabindex="-1">Questions for governors and trustees</h2>
-  <p class="intro">Questions to take to your next meeting, by topic.</p>
-  <div class="grid2">${s.items.map(i => `<div><h3>${e(i.topic)}</h3>${ul(i.governors)}</div>`).join('')}</div>
+<section class="blk tint" aria-labelledby="desk"><div class="wrap">
+  <h2 id="desk" tabindex="-1">Leadership decision desk</h2>
+  <div class="pdesk"><div class="dec"><h3>Decide now</h3>${ul(s.desk.decide)}</div><div><h3>Plan this term</h3>${ul(s.desk.plan)}</div><div><h3>Watch closely</h3>${ul(s.desk.watch)}</div></div>
+  <h2 id="actions" tabindex="-1" class="pgap">Priority actions</h2>
+  <p class="intro">A general list for any school. P1 is urgent, P2 is for this term, P3 is to monitor.</p>
+  ${actionTable(rowsOf(s), s.date)}
+</div></section>
+<section class="blk" aria-labelledby="radar"><div class="wrap">
+  <h2 id="radar" tabindex="-1">Dates ahead</h2>
+  ${radar(s)}
+  <h3>Leadership risks</h3>${ul(s.risks)}
 </div></section>
 <section class="blk tint" aria-labelledby="local"><div class="wrap">
   <h2 id="local" tabindex="-1">Birmingham and Catholic education</h2>
   <p class="intro">These are local and diocesan expectations. They are not statutory duties unless a notice says so.</p>
   ${local(s)}
 </div></section>
-<section class="blk" aria-labelledby="desk"><div class="wrap">
-  <h2 id="desk" tabindex="-1">Leadership decision desk</h2>
-  <div class="pdesk"><div class="dec"><h3>Decide now</h3>${ul(s.desk.decide)}</div><div><h3>Plan this term</h3>${ul(s.desk.plan)}</div><div><h3>Watch closely</h3>${ul(s.desk.watch)}</div></div>
-  <h2 id="actions" tabindex="-1" style="margin-top:48px">Priority actions</h2>
-  <p class="intro">A general list for any school. P1 is urgent, P2 is for this term, P3 is to monitor.</p>
-  ${actionTable(rowsOf(s), s.date)}
-</div></section>
-<section class="blk tint" aria-labelledby="radar"><div class="wrap">
-  <h2 id="radar" tabindex="-1">Dates ahead</h2>
-  ${radar(s)}
-  <h3>Leadership risks</h3>${ul(s.risks)}
-</div></section>
 <section class="blk" aria-labelledby="sources"><div class="wrap">
   <h2 id="sources" tabindex="-1">Source assurance</h2>
-  <p class="intro">Official sources only. “Checked” is the date of the copy we read, so a page may have changed since. A copy more than ${STALE} days older than the issue is marked as an older copy.</p>
-  <div class="ptable"><table><thead><tr>${th('Source', 'Published or updated', 'Checked', 'Result')}</tr></thead><tbody>${s.assurance.map(a => `<tr><td data-l="Source"><a href="${e(a.url)}">${e(a.source)}</a></td><td data-l="Published">${a.published ? uk(a.published) : 'Not known'}</td><td data-l="Checked">${uk(a.checked)}</td><td data-l="Result">${old(s, a) ? 'Read, older copy' : RESULT[a.result]}</td></tr>`).join('')}</tbody></table></div>
-  <p class="psrc" style="margin-top:20px">Drafted with AI assistance.${s.status === 'approved' ? ` Checked against its sources and approved by ${e(s.approvedBy)} on ${uk(s.approvedOn)}.` : ' Not yet approved.'} General information, not legal advice. <a href="/policy/#method">How each issue is checked</a>.</p>
-  <p class="btns"><a class="btn" href="/policy/">Every issue</a></p>
+  <p class="intro">Official sources only: ${s.assurance.filter(a => a.result === 'read').length} read${s.assurance.some(a => a.result !== 'read') ? `, ${s.assurance.filter(a => a.result !== 'read').length} not fully read` : ''}. “Checked” is the date of the copy we read, so a page may have changed since.</p>
+  ${s.assurance.some(a => a.result !== 'read') ? `<div class="callout warn"><p><b>Not fully read this week:</b> ${s.assurance.filter(a => a.result !== 'read').map(a => `${e(a.source)} (${RESULT[a.result].toLowerCase()})`).join('; ')}.</p></div>` : ''}
+  <details class="psources"><summary>Show all ${s.assurance.length} sources and the dates they were read</summary>
+  <div class="ptable"><table><thead><tr>${th('Source', 'Published or updated', 'Checked', 'Result')}</tr></thead><tbody>${s.assurance.map(a => `<tr><td data-l="Source"><a href="${e(a.url)}">${e(a.source)}</a></td><td data-l="Published">${a.published ? uk(a.published) : 'Not known'}</td><td data-l="Checked">${uk(a.checked)}</td><td data-l="Result">${old(s, a) ? 'Read, older copy' : RESULT[a.result]}</td></tr>`).join('')}</tbody></table></div></details>
+  <p class="psrc pend">Drafted with AI assistance.${s.status === 'approved' ? ` Checked against its sources and approved by ${e(s.approvedBy)} on ${uk(s.approvedOn)}.` : ' Not yet approved.'} General information, not legal advice. Not endorsed by Ofsted, the Department for Education, Birmingham City Council or the Archdiocese of Birmingham. <a href="/policy/#method">How each issue is checked</a>.</p>
+  ${shareLinks(s)}
+  <p class="btns noprint"><a class="more" href="/policy/">Every issue</a></p>
 </div></section>`;
 
 /* ---------- shell: header and footer come from services.html ---------- */
@@ -241,7 +251,7 @@ const shell = (title, desc, addr, body, draft) => {
     .replace(/(<meta property="og:description" content=")[^"]*/, `$1${e(desc)}`)
     .replace(/(<meta property="og:url" content=")[^"]*/, `$1${SITE}${addr}`)
     .replace(' aria-current="page"', '')
-    .replace('<link rel="stylesheet" href="/site.css">', '<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/policy/policy.css">');
+    .replace('<link rel="stylesheet" href="/site.css">', '<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/policy/policy.css"><script src="/policy/policy.js" defer></script>');
   if (draft) top = top.replace('<meta name="referrer"', '<meta name="robots" content="noindex"><meta name="referrer"');
   return top + '<main id="main">\n' + body + '\n' + tpl.slice(footStart);
 };
@@ -281,6 +291,7 @@ const dir = path.join(outRoot, 'policy');
 fs.mkdirSync(dir, { recursive: true });
 for (const f of fs.readdirSync(dir)) if (/^\d{4}-\d\d-\d\d\.html$/.test(f) || f === 'index.html' || (PREVIEW && f.endsWith('.pdf'))) fs.rmSync(path.join(dir, f));
 fs.copyFileSync(path.join(here, 'policy.css'), path.join(dir, 'policy.css'));
+fs.copyFileSync(path.join(here, 'policy.js'), path.join(dir, 'policy.js'));
 fs.writeFileSync(path.join(dir, 'index.html'), shell('Weekly Policy Briefing for Governing Boards', DESC, '/policy/', home(), latest?.status === 'draft'));
 for (const s of issues) fs.writeFileSync(path.join(dir, s.date + '.html'), shell(`${s.headlineTitle}: policy briefing, ${uk(s.date)}`, `${s.headline}`.slice(0, 155).replace(/\s\S*$/, '') + '.', issueUrl(s), issue(s), s.status === 'draft'));
 fs.rmSync(path.join(work, 'pdf-src'), { recursive: true, force: true });

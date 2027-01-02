@@ -18,7 +18,7 @@
 .pitem{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:26px 28px;margin:0 0 20px}
 .pihead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin-bottom:12px}.pihead h3{margin:0;font-size:26px}.pihead p{margin:0}
 .pitem h4{font:600 19px/1.3 var(--head);margin:0 0 8px}.pitem ul{margin:0;padding-left:1.1em}.pitem li{margin-bottom:6px}
-.pitem .grid2{margin-top:18px;gap:20px 40px}.pgov{border-left:3px solid var(--brass);padding-left:18px}
+.pdo{margin-top:18px}
 .pfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;margin:16px 0 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .pfacts dt{font-size:15px;font-weight:600;color:var(--muted)}.pfacts dd{margin:2px 0 0;font-size:17px}
 @media screen and (max-width:760px){.pfacts{grid-template-columns:minmax(0,1fr)}.pitem{padding:20px 18px}}
@@ -35,4 +35,43 @@
 @media screen and (max-width:520px){.pdefs div{grid-template-columns:minmax(0,1fr);gap:4px}}
 .parch li{grid-template-columns:4.6em 1fr auto}.parch .num{font-size:19px}
 h2[tabindex="-1"]:focus{outline:0}h2[id]{scroll-margin-top:16px}
-@media print{.pjump,.pitem .grid2+*{}.pjump{display:none}.pitem,.pdesk>div,.ptable tr{break-inside:avoid}}
+
+.band .lead.pmeta{font-size:19px;margin-bottom:0}
+.ptop{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+.pstand{font:400 24px/1.45 var(--font);margin:0 0 24px;max-width:30em}
+.pbrief{border-top:3px solid var(--brass);background:var(--bg);border-radius:0 0 10px 10px;padding:22px 26px}
+.pbrief h2,.pbrief h3{font-size:24px;margin:0 0 12px}.pbrief ul{margin:0;padding-left:1.1em}.pbrief li{margin-bottom:10px;font-size:18px}.pbrief li:last-child{margin-bottom:0}
+.pbrief.wide{margin:0 0 8px;max-width:52em}
+@media screen and (max-width:900px){.ptop{grid-template-columns:minmax(0,1fr)}.pstand{font-size:21px}.pbrief{order:-1}}
+.pshare{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}.pshare .btn{min-height:44px;padding:8px 18px}.pcopied{font-size:16px;color:var(--muted)}
+.pfirst h2#glance{margin-top:8px}.pgap{margin-top:48px!important}
+.pqs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.pqs>div{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--brass);border-radius:0 10px 10px 0;padding:20px 24px}
+.pqs h3{margin:0 0 10px;font-size:22px}.pqs ul{margin:0;padding-left:1.1em}.pqs li{margin-bottom:8px}.pqs li:last-child{margin-bottom:0}
+@media screen and (max-width:820px){.pqs{grid-template-columns:minmax(0,1fr)}}
+.psources{margin-top:20px}.psources summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:.5em}.psources summary::before{content:"+";display:inline-block;width:1em;font-weight:700}.psources[open] summary::before{content:"\2212"}.psources summary::-webkit-details-marker{display:none}
+.psources summary:focus-visible{outline:3px solid var(--brass);outline-offset:2px;box-shadow:0 0 0 5px var(--midnight)}.psources .ptable{margin-top:12px}
+.pend{margin:24px 0 20px;max-width:52em}
+.printonly.phead{display:none}
+/* Print: a clean board paper. The header, footer, buttons and jump links are left out. */
+@media print{
+  @page{size:A4;margin:14mm 14mm 16mm}
+  body{font-size:10pt;line-height:1.4}.wrap{max-width:none;padding:0}.blk,.blk.tint{padding:0;background:#fff}
+  .pdraft{border:1pt solid #000;margin-bottom:8pt}
+  .band.small{border-bottom:2pt solid #163047;padding:0 0 6pt;margin-bottom:8pt}.band .eyebrow{display:none}.band h1{font-size:19pt;max-width:none;margin:0 0 4pt}.band .lead.pmeta{font-size:9.5pt}
+  .printonly.phead{display:block;margin:0 0 6pt;font-size:9pt;color:#333}
+  .ptop{grid-template-columns:1.1fr 1fr;gap:14pt}.pstand{font-size:11pt;margin:0}.pbrief{padding:8pt 10pt;border-top:2pt solid #8F7A45;background:#f3f3f3;border-radius:0}.pbrief h2{font-size:12pt;margin-bottom:5pt}.pbrief li{font-size:9.5pt;margin-bottom:3pt}
+  .blk h2{font-size:14pt;margin:14pt 0 5pt;padding-top:5pt;border-top:1.2pt solid #163047}.pfirst h2#glance{margin-top:12pt}.blk h3{font-size:11pt;margin:8pt 0 3pt}.blk .intro{margin:0 0 6pt;font-size:9.5pt;max-width:none}
+  .pglance{grid-template-columns:repeat(4,1fr);border:.6pt solid #999;border-radius:0}.pglance section{padding:6pt 8pt;border-left:.6pt solid #999;border-top:0!important}.pglance section:first-child{border-left:0}.pglance h3{font-size:10pt;margin:0 0 3pt}.pglance ul,.pglance p,.pdesk ul{font-size:9.5pt}.pglance li,.pdesk li,.pqs li,.pitem li{margin-bottom:2pt}
+  .pglance .dec,.pdesk .dec{background:#f3f3f3;box-shadow:inset 0 2pt 0 #8F7A45}
+  .pqs{grid-template-columns:1fr 1fr;gap:8pt}.pqs>div{padding:6pt 10pt;border:.6pt solid #999;border-left:2.4pt solid #8F7A45;border-radius:0;break-inside:avoid}.pqs h3{font-size:11pt;margin:0 0 3pt}
+  .pitem{border:0;border-top:.6pt solid #999;border-radius:0;padding:8pt 0 4pt;margin:0;break-inside:avoid}.pihead{margin-bottom:4pt}.pihead h3{font-size:13pt;margin:0}.pitem h4{font-size:10.5pt;margin:0 0 3pt}.pdo{margin-top:6pt}
+  .pfacts{padding:5pt 0;margin-top:6pt;gap:4pt 14pt;grid-template-columns:repeat(3,1fr)}.pfacts dt{font-size:8.5pt}.pfacts dd{font-size:9.5pt}
+  .ptag,.ppri{font-size:8.5pt;padding:0 5pt;border:.6pt solid #163047;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .psrc{font-size:8.5pt;margin-top:5pt;color:#333}.psrc a,.ptable a{color:#000}
+  .pdesk{grid-template-columns:repeat(3,1fr);gap:8pt}.pdesk>div{padding:6pt 8pt;border:.6pt solid #999;border-radius:0;break-inside:avoid}.pdesk h3{font-size:11pt;margin:0 0 3pt}.pgap{margin-top:14pt!important}
+  .ptable{border:0;border-radius:0}.ptable table{font-size:9pt}.ptable thead{position:static;width:auto;height:auto;clip-path:none}.ptable tr{display:table-row;break-inside:avoid}.ptable th{background:#163047;color:#fff;padding:3pt 5pt;font-size:8.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ptable td{display:table-cell;padding:3pt 5pt;border-top:.6pt solid #999}.ptable td::before{content:none}.plate{display:inline;color:#000}
+  .grid2{grid-template-columns:1fr 1fr;gap:10pt}.item{padding-top:6pt;gap:3pt;break-inside:avoid}.item p{margin:0}
+  .callout{padding:5pt 8pt;border-radius:0;max-width:none;background:#f3f3f3}.psources summary{display:none}.psources .ptable{margin-top:6pt}
+  .pend{margin:8pt 0 0;max-width:none}
+}
